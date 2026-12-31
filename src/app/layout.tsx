@@ -1,16 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
-import { Archivo, Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import { SIDEBAR_BOOT_SCRIPT } from "@/components/sidebar-boot";
 import { BusyOverlay } from "@/components/busy";
 import { FlashToasts, Toaster } from "@/components/toast";
 import { TopLoader } from "@/components/top-loader";
 import "./globals.css";
-
-// Display: wide, heavy grotesque, echoing the bold extended wordmark in the Arman logo.
-const display = Archivo({ variable: "--font-display-face", subsets: ["latin"], axes: ["wdth"] });
-const body = Instrument_Sans({ variable: "--font-body", subsets: ["latin"] });
-const mono = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"] });
 
 const SITE_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000";
 const TITLE = "CRM PORTAL · Branch Expense Portal";
@@ -47,7 +41,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${display.variable} ${body.variable} ${mono.variable} h-full`} suppressHydrationWarning>
+    <html lang="en-IN" className="h-full" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: SIDEBAR_BOOT_SCRIPT }} />
       </head>
