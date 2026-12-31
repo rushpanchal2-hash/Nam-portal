@@ -1,0 +1,121 @@
+# Weekly backup: the whole portal database (schema "afsl": claims, items, users, mappings, resubmit
+# requests, reminders, audit log) and every bill photo and PDF from Supabase Storage, packed into
+# one file, encrypted with BACKUP_PASSPHRASE and uploaded to Google Drive. The last 8 weeks are kept.
+#
+# Runs every Sunday at 03:00 India time, and any time from Actions -> Weekly backup -> Run workflow.
+# Setup and restore steps: docs/BACKUP.md
+#
+# Repository secrets it needs (Settings -> Secrets and variables -> Actions):
+#   BACKUP_DATABASE_URL   session pooler URL (the DATABASE_URL_DIRECT value, port 5432)
+#   SUPABASE_URL          same as in Vercel
+#   SUPABASE_SECRET_KEY   same as in Vercel (sb_secret_...)
+#   SUPABASE_BUCKET       same as in Vercel (usually "attachments")
+#   BACKUP_PASSPHRASE     a long password only you keep; without it a backup cannot be opened
+#   RCLONE_CONFIG         the Google Drive config made with rclone (see docs/BACKUP.md)
+
+name: Weekly backup
+
+on:
+  schedule:
+    - cron: "30 21 * * 6" # Saturday 21:30 UTC = Sunday 03:00 IST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      KEEP_DAYS: "57" # 8 weekly copies
+      DRIVE_FOLDER: "gdrive:AFSL-Portal-Backups"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install tools (pg_dump 17, rclone)
+        run: |
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt noble-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-client-17 rclone
+          /usr/lib/postgresql/17/bin/pg_dump --version
+          rclone version | head -1
+          npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Dump the database
+        env:
+          DB: ${{ secrets.BACKUP_DATABASE_URL }}
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          /usr/lib/postgresql/17/bin/pg_dump "$DB" --schema=afsl --format=custom --no-owner --no-privileges --file=out/database.dump
+          # Supabase puts its own "pg_attver" setting on every column and other Postgres servers refuse it,
+          # so restores use this SQL copy without those lines.
+          /usr/lib/postgresql/17/bin/pg_restore --no-owner --no-privileges --file=out/full.sql out/database.dump
+          grep -vE '^ALTER TABLE ONLY afsl\."?[a-z0-9_]+"? ALTER COLUMN "?[a-z0-9_]+"? SET \(pg_attver=[0-9]+\);$' out/full.sql > out/database.sql
+          rm out/full.sql
+          if grep -qE '^ALTER TABLE .*pg_attver' out/database.sql; then echo "database.sql still has pg_attver lines and would not restore"; exit 1; fi
+          # A readable list of what is inside, and row counts, so a backup can be checked without restoring it.
+          /usr/lib/postgresql/17/bin/pg_restore --list out/database.dump > out/database-contents.txt
+          PSQL=/usr/lib/postgresql/17/bin/psql
+          : > out/row-counts.txt
+          for t in $($PSQL "$DB" -At -c "select tablename from pg_tables where schemaname = 'afsl' order by 1"); do
+            echo "$t: $($PSQL "$DB" -At -c "select count(*) from afsl.\"$t\"")" >> out/row-counts.txt
+          done
+          cat out/row-counts.txt
+          test "$(stat -c %s out/database.dump)" -gt 10000 || { echo "Database dump looks empty"; exit 1; }
+
+      - name: Download all bills
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          SUPABASE_BUCKET: ${{ secrets.SUPABASE_BUCKET }}
+        run: node scripts/backup-bills.mjs download out/bills
+
+      - name: Pack and encrypt
+        env:
+          PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          test -n "$PASSPHRASE" || { echo "BACKUP_PASSPHRASE is not set"; exit 1; }
+          NAME="afsl-backup-$(TZ=Asia/Kolkata date +%Y-%m-%d_%H%M).tar.gz.gpg"
+          tar -czf - -C out . | gpg --batch --yes --pinentry-mode loopback --passphrase-fd 3 --symmetric --cipher-algo AES256 --output "$NAME" 3<<<"$PASSPHRASE"
+          ls -lh "$NAME"
+          echo "NAME=$NAME" >> "$GITHUB_ENV"
+
+      - name: Upload to Google Drive and keep the last 8 weeks
+        env:
+          RCLONE_CONFIG_TEXT: ${{ secrets.RCLONE_CONFIG }}
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.config/rclone
+          printf '%s\n' "$RCLONE_CONFIG_TEXT" > ~/.config/rclone/rclone.conf
+          rclone copy "$NAME" "$DRIVE_FOLDER" --drive-chunk-size 64M
+          rclone check "$NAME" "$DRIVE_FOLDER" --one-way --include "$NAME" --size-only
+          rclone delete "$DRIVE_FOLDER" --min-age "${KEEP_DAYS}d" --include "afsl-backup-*.tar.gz.gpg"
+          echo "Backups now on Drive:"
+          rclone lsl "$DRIVE_FOLDER" --include "afsl-backup-*"
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### Weekly backup"
+            echo "File: \`${NAME:-not created}\`"
+            echo ""
+            echo "| Table | Rows |"; echo "|---|---|"
+            sed 's/: / | /; s/^/| /; s/$/ |/' out/row-counts.txt 2>/dev/null || true
+            [ -f out/bills/manifest.json ] && node -e "const m=require('./out/bills/manifest.json');console.log('\nBills: '+m.files+' files, '+(m.bytes/1048576).toFixed(1)+' MB')"
+          } >> "$GITHUB_STEP_SUMMARY"
+          rm -rf out ~/.config/rclone/rclone.conf
