@@ -55,7 +55,7 @@ export function SidebarToggle() {
 
 export function Brandmark() {
   return (
-    <Link href="/dashboard" className="group/brand block w-full min-w-0" aria-label="CRM PORTAL home">
+    <Link href="/dashboard" className="group/brand block w-full min-w-0" aria-label="Collection One home">
       {/* Open: the name on a white plate. */}
       <span className="block rounded-xl bg-white px-3 py-2.5 shadow-[0_10px_24px_-12px_rgb(0_0_0/0.7)] ring-1 ring-white/20 transition-transform duration-200 group-hover/brand:-translate-y-px collapsed:hidden">
         <Logo priority className="max-w-none" />

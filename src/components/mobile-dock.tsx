@@ -137,7 +137,7 @@ export function MobileDock({
           </span>
           <div className="min-w-0 flex-1 leading-tight">
             <p className="truncate font-display text-base font-bold">{user.username}</p>
-            <p className="text-xs text-stone-500">{user.roleLabel} · CRM PORTAL</p>
+            <p className="text-xs text-stone-500">{user.roleLabel} · Collection One</p>
           </div>
           <button
             type="button"

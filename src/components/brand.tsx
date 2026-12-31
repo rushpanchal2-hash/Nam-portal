@@ -1,6 +1,18 @@
 import { cn } from "./ui";
 
-/** Text wordmark. Use on light backgrounds. */
-export function Logo({ className }: { className?: string; priority?: boolean }) {
-  return <span className={cn("block whitespace-nowrap font-display text-xl font-extrabold tracking-wide text-brand-800", className)}>CRM PORTAL</span>;
+/** Circular brand mark + Collection One wordmark. */
+export function Logo({ className, priority = false }: { className?: string; priority?: boolean }) {
+  return (
+    <span className={cn("inline-flex items-center gap-2.5 whitespace-nowrap", className)}>
+      <img
+        src="/brand/collection-one-logo.png"
+        alt="Collection One"
+        loading={priority ? "eager" : "lazy"}
+        className="h-8 w-8 shrink-0 rounded-full object-cover ring-1 ring-black/10"
+      />
+      <span className="font-display text-lg font-extrabold tracking-wide text-brand-800">
+        Collection One
+      </span>
+    </span>
+  );
 }

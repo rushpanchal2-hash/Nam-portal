@@ -1,0 +1,23 @@
+{
+  "name": "Collection One",
+  "short_name": "Collection One",
+  "description": "Collection One branch expense and accounting closing portal.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f0ed",
+  "theme_color": "#007bc8",
+  "icons": [
+    {
+      "src": "/brand/collection-one-logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/brand/collection-one-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -120,7 +120,7 @@ function newPage(ctx: Ctx, first = false) {
   const p = ctx.page;
   p.drawRectangle({ x: 0, y: H - 5, width: W, height: 5, color: C.brand });
   if (first) {
-    text(ctx, "CRM PORTAL", M, H - 52, 14, { bold: true });
+    text(ctx, "Collection One", M, H - 52, 14, { bold: true });
     text(ctx, "Branch Expense Portal", W - M, H - 54, 8, { color: C.muted, align: "right" });
     text(ctx, "Finance and Accounts", W - M, H - 65, 8, { color: C.muted, align: "right" });
     p.drawLine({ start: { x: M, y: H - 80 }, end: { x: W - M, y: H - 80 }, thickness: 0.6, color: C.line });
@@ -445,9 +445,9 @@ function loadFonts() {
 export async function buildClaimPdf(s: SubmissionDetail, opts: { generatedBy: string; bills?: Bill[] }) {
   const doc = await PDFDocument.create();
   doc.setTitle(`${s.code} ${MODULE_LABEL[s.module]} expense report`);
-  doc.setAuthor("CRM PORTAL");
+  doc.setAuthor("Collection One");
   doc.setSubject(`${s.branchName}, ${formatMonthKey(s.monthKey)}`);
-  doc.setCreator("AFSL Branch Expense Portal");
+  doc.setCreator("Collection One Branch Expense Portal");
 
   doc.registerFontkit(fontkit);
   const [regularRaw, boldRaw, displayRaw] = await loadFonts();

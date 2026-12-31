@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
-export const alt = "CRM PORTAL Branch Expense Portal: Petty Cash and Rent approvals from branch to Head Office";
+export const alt = "Collection One Branch Expense Portal: Petty Cash and Rent approvals from branch to Head Office";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -64,7 +64,7 @@ export default async function Image() {
 
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "64px 72px 56px 86px", width: "100%" }}>
           {/* name */}
-          <div style={{ display: "flex", fontFamily: "Archivo", fontSize: 40 }}>CRM PORTAL</div>
+          <div style={{ display: "flex", fontFamily: "Archivo", fontSize: 40 }}>Collection One</div>
 
           {/* headline */}
           <div style={{ display: "flex", flexDirection: "column" }}>

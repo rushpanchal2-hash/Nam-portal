@@ -16,7 +16,7 @@ export default function AuthLayout({ children }: LayoutProps<"/">) {
 
         <div className="relative flex items-center gap-3 animate-rise">
           <span className="font-display text-lg font-extrabold leading-none tracking-wide [font-stretch:125%]">
-            CRM PORTAL
+            Collection One
           </span>
         </div>
 
