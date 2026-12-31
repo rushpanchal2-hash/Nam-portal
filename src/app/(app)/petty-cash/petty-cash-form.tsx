@@ -152,7 +152,7 @@ export function PettyCashForm() {
       </Card>
 
       {/* Grand total bar: floats above the mobile dock; full width beside the sidebar on desktop. */}
-      <div className="fixed inset-x-3 bottom-[calc(max(12px,env(safe-area-inset-bottom))+80px)] z-30 mx-auto max-w-md rounded-2xl bg-white/95 shadow-[0_16px_40px_-14px_rgb(43_23_20/0.45)] ring-1 ring-stone-900/10 backdrop-blur sm:inset-x-6 lg:inset-x-0 lg:bottom-0 lg:left-[var(--sidebar-w)] lg:max-w-none lg:rounded-none lg:shadow-none lg:ring-0 lg:border-t lg:border-stone-200 lg:transition-[left] lg:duration-300">
+      <div className="fixed inset-x-3 bottom-[calc(max(12px,env(safe-area-inset-bottom))+80px)] z-30 mx-auto max-w-md rounded-2xl bg-white/95 shadow-[0_16px_40px_-14px_rgb(20_34_43/0.45)] ring-1 ring-stone-900/10 backdrop-blur sm:inset-x-6 lg:inset-x-0 lg:bottom-0 lg:left-[var(--sidebar-w)] lg:max-w-none lg:rounded-none lg:shadow-none lg:ring-0 lg:border-t lg:border-stone-200 lg:transition-[left] lg:duration-300">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6 lg:px-10 lg:py-3">
           <div>
             <p className="text-xs text-stone-500">Grand total</p>

@@ -32,7 +32,7 @@ export async function GET(request: Request) {
     return new Response(new Uint8Array(buffer), {
       headers: {
         "Content-Type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-        "Content-Disposition": `attachment; filename="arman_petty_cash_${parsed.data.scope === "approved" ? "approved" : "all"}_${periodSlug(period)}.xlsx"`,
+        "Content-Disposition": `attachment; filename="crm_portal_petty_cash_${parsed.data.scope === "approved" ? "approved" : "all"}_${periodSlug(period)}.xlsx"`,
         "Cache-Control": "private, no-store",
       },
     });

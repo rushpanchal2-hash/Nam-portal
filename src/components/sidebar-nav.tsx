@@ -74,11 +74,11 @@ export function SidebarNav({ items, badges, onNavigate }: { items: NavItem[]; ba
                       <span
                         className={cn(
                           "relative grid size-8 shrink-0 place-items-center rounded-lg transition-colors",
-                          active ? "bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-[0_4px_10px_-4px_rgb(191_58_43/0.8)]" : "text-white/75 group-hover/nav:text-white",
+                          active ? "bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-[0_4px_10px_-4px_rgb(43_134_191/0.8)]" : "text-white/75 group-hover/nav:text-white",
                         )}
                       >
                         <Icon className="size-[1.1rem]" aria-hidden />
-                        {badge ? <span aria-hidden className="absolute -right-0.5 -top-0.5 hidden size-2.5 rounded-full bg-brand-500 ring-2 ring-[#4a1b14] collapsed:block" /> : null}
+                        {badge ? <span aria-hidden className="absolute -right-0.5 -top-0.5 hidden size-2.5 rounded-full bg-brand-500 ring-2 ring-[#14354a] collapsed:block" /> : null}
                       </span>
                       <span className="flex-1 truncate collapsed:sr-only">{item.label}</span>
                       {badge ? (

@@ -5,7 +5,7 @@ import { cn } from "./ui";
 export function Credit({ className, onDark, sidebarOnDesktop }: { className?: string; onDark?: boolean; sidebarOnDesktop?: boolean }) {
   return (
     <footer className={cn("no-print flex flex-wrap items-center justify-between gap-3 text-sm", onDark ? "text-brand-100/85" : "text-stone-500", className)}>
-      <span>© Arman Financial Services Ltd.</span>
+      <span>© CRM PORTAL</span>
       <span className={cn(sidebarOnDesktop && "lg:hidden")}>
         Developed by <strong className="font-semibold">Rushil Panchal</strong>
       </span>

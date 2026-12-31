@@ -13,26 +13,26 @@ const body = Instrument_Sans({ variable: "--font-body", subsets: ["latin"] });
 const mono = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"] });
 
 const SITE_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000";
-const TITLE = "Arman Financial · Branch Expense Portal";
+const TITLE = "CRM PORTAL · Branch Expense Portal";
 const DESCRIPTION =
-  "Secure Petty Cash and Rent claims for Arman Financial Services Ltd. branches. Submit monthly expenses with bills, route approvals from Area Manager to Head Office, and track every claim to payment.";
+  "Secure Petty Cash and Rent claims for CRM PORTAL branches. Submit monthly expenses with bills, route approvals from Area Manager to Head Office, and track every claim to payment.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: TITLE, template: "%s · Arman Financial" },
+  title: { default: TITLE, template: "%s · CRM PORTAL" },
   description: DESCRIPTION,
-  applicationName: "Arman Financial Branch Expense Portal",
-  keywords: ["Arman Financial", "Arman Financial Services", "branch expense portal", "petty cash", "rent claims", "expense approvals"],
-  authors: [{ name: "Worklancio", url: "https://www.worklancio.in/" }],
-  creator: "Worklancio",
-  publisher: "Arman Financial Services Ltd.",
+  applicationName: "CRM PORTAL Branch Expense Portal",
+  keywords: ["CRM PORTAL", "CRM PORTAL Services", "branch expense portal", "petty cash", "rent claims", "expense approvals"],
+  authors: [{ name: "Rushil Panchal" }],
+  creator: "Rushil Panchal",
+  publisher: "CRM PORTAL",
   alternates: { canonical: "/" },
   formatDetection: { telephone: false, email: false, address: false },
   openGraph: {
     type: "website",
     locale: "en_IN",
     url: "/",
-    siteName: "Arman Financial",
+    siteName: "CRM PORTAL",
     title: TITLE,
     description: DESCRIPTION,
   },
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#c80000",
+  themeColor: "#007bc8",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

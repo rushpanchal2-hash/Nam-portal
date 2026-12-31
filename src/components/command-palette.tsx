@@ -362,7 +362,7 @@ export function CommandPalette({ nav, canSearchUsers }: { nav: PaletteNav[]; can
         type="button"
         onClick={open}
         aria-keyshortcuts="Control+K /"
-        className="group relative hidden h-10 w-72 cursor-pointer items-center gap-2 rounded-xl bg-white pl-3 pr-2 text-left text-sm text-stone-500 shadow-[0_1px_2px_rgb(43_23_20/0.06),0_6px_14px_-8px_rgb(43_23_20/0.28)] ring-1 ring-inset ring-stone-300/80 transition-[background-color,box-shadow] hover:bg-brand-50/60 hover:ring-brand-300 md:flex"
+        className="group relative hidden h-10 w-72 cursor-pointer items-center gap-2 rounded-xl bg-white pl-3 pr-2 text-left text-sm text-stone-500 shadow-[0_1px_2px_rgb(20_34_43/0.06),0_6px_14px_-8px_rgb(20_34_43/0.28)] ring-1 ring-inset ring-stone-300/80 transition-[background-color,box-shadow] hover:bg-brand-50/60 hover:ring-brand-300 md:flex"
       >
         <Search className="size-4 text-stone-500 transition-colors group-hover:text-brand-600" aria-hidden />
         <span className="flex-1 truncate">{reviewer ? "Search claims, branches, people…" : "Search claims, months, pages…"}</span>
@@ -372,7 +372,7 @@ export function CommandPalette({ nav, canSearchUsers }: { nav: PaletteNav[]; can
         type="button"
         onClick={open}
         aria-label="Search"
-        className="grid size-10 cursor-pointer place-items-center rounded-xl bg-white text-stone-700 shadow-[0_1px_2px_rgb(43_23_20/0.06),0_6px_14px_-8px_rgb(43_23_20/0.28)] ring-1 ring-stone-300/80 transition-[background-color,color,box-shadow,transform] hover:bg-brand-50 hover:text-brand-700 hover:ring-brand-300 active:scale-95 md:hidden"
+        className="grid size-10 cursor-pointer place-items-center rounded-xl bg-white text-stone-700 shadow-[0_1px_2px_rgb(20_34_43/0.06),0_6px_14px_-8px_rgb(20_34_43/0.28)] ring-1 ring-stone-300/80 transition-[background-color,color,box-shadow,transform] hover:bg-brand-50 hover:text-brand-700 hover:ring-brand-300 active:scale-95 md:hidden"
       >
         <Search className="size-[1.15rem]" aria-hidden />
       </button>
@@ -380,7 +380,7 @@ export function CommandPalette({ nav, canSearchUsers }: { nav: PaletteNav[]; can
       <dialog
         ref={dialog}
         aria-label="Search"
-        className="palette m-0 w-[min(40rem,calc(100vw-1.5rem))] overflow-hidden rounded-2xl bg-white p-0 shadow-[0_40px_80px_-24px_rgb(43_23_20/0.55)] ring-1 ring-stone-900/10 backdrop:bg-ink/40 backdrop:backdrop-blur-[3px]"
+        className="palette m-0 w-[min(40rem,calc(100vw-1.5rem))] overflow-hidden rounded-2xl bg-white p-0 shadow-[0_40px_80px_-24px_rgb(20_34_43/0.55)] ring-1 ring-stone-900/10 backdrop:bg-ink/40 backdrop:backdrop-blur-[3px]"
         onClick={(e) => e.target === e.currentTarget && close()}
         onClose={() => setQ("")}
       >
@@ -450,7 +450,7 @@ export function CommandPalette({ nav, canSearchUsers }: { nav: PaletteNav[]; can
                   <span
                     className={cn(
                       "grid size-9 shrink-0 place-items-center rounded-lg transition-colors",
-                      i === active ? "bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-[0_6px_14px_-6px_rgb(191_58_43/0.8)]" : "bg-stone-100 text-stone-500",
+                      i === active ? "bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-[0_6px_14px_-6px_rgb(43_134_191/0.8)]" : "bg-stone-100 text-stone-500",
                     )}
                   >
                     {it.icon}
@@ -515,7 +515,7 @@ export function CommandPalette({ nav, canSearchUsers }: { nav: PaletteNav[]; can
           <span className="flex items-center gap-1">
             <kbd className="rounded bg-white px-1 font-mono ring-1 ring-stone-200">Ctrl K</kbd> toggle
           </span>
-          <span className="ml-auto font-semibold text-brand-700">Arman search</span>
+          <span className="ml-auto font-semibold text-brand-700">Portal search</span>
         </div>
       </dialog>
     </>

@@ -84,7 +84,7 @@ export function FilterBar({
   const clearAll = Object.fromEntries(["q", "from", "to", "period", "month", ...selects.map((s) => s.param)].map((k) => [k, undefined]));
 
   return (
-    <div className={cn("rounded-2xl bg-white p-3 shadow-[0_1px_2px_rgb(43_23_20/0.05)] ring-1 ring-stone-200/80", className)}>
+    <div className={cn("rounded-2xl bg-white p-3 shadow-[0_1px_2px_rgb(20_34_43/0.05)] ring-1 ring-stone-200/80", className)}>
       <div className="flex flex-wrap items-center gap-2">
         {search !== undefined ? (
           <label className="relative min-w-52 flex-[2_1_14rem]">
@@ -107,7 +107,7 @@ export function FilterBar({
                   apply({ q: q.trim() || undefined });
                 }
               }}
-              className="h-9 w-full rounded-xl bg-paper pl-9 pr-3 text-sm text-ink caret-brand-600 ring-1 ring-inset ring-stone-300 placeholder:text-stone-400 hover:ring-brand-300 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:shadow-[0_0_0_4px_rgb(191_58_43/0.1)] [&::-webkit-search-cancel-button]:hidden"
+              className="h-9 w-full rounded-xl bg-paper pl-9 pr-3 text-sm text-ink caret-brand-600 ring-1 ring-inset ring-stone-300 placeholder:text-stone-400 hover:ring-brand-300 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:shadow-[0_0_0_4px_rgb(43_134_191/0.1)] [&::-webkit-search-cancel-button]:hidden"
             />
           </label>
         ) : null}

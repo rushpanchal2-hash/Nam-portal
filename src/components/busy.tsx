@@ -62,7 +62,7 @@ export function BusyOverlay() {
       aria-live="polite"
       className="busy-overlay no-print m-0 size-full max-h-none max-w-none place-items-center border-0 bg-white/55 p-0 backdrop-blur-[3px]"
     >
-      <div className="rounded-3xl bg-white/95 px-10 py-8 shadow-[0_30px_70px_-30px_rgb(43_23_20/0.55)] ring-1 ring-stone-200/80">
+      <div className="rounded-3xl bg-white/95 px-10 py-8 shadow-[0_30px_70px_-30px_rgb(20_34_43/0.55)] ring-1 ring-stone-200/80">
         <BrandLoader label={current ?? "Working"} />
       </div>
     </div>

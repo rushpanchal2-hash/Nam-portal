@@ -104,8 +104,8 @@ export function BranchBoard({ board, showCluster, remindMonth }: { board: Board;
                 setShowAll(false);
               }}
               className={cn(
-                "group relative cursor-pointer overflow-hidden rounded-2xl bg-white p-4 text-left ring-1 transition-[box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-18px_rgb(120_60_50/0.35)]",
-                on ? "ring-2 ring-brand-300 shadow-[0_14px_30px_-18px_rgb(191_58_43/0.35)]" : "ring-stone-200/80",
+                "group relative cursor-pointer overflow-hidden rounded-2xl bg-white p-4 text-left ring-1 transition-[box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-18px_rgb(50_93_120/0.35)]",
+                on ? "ring-2 ring-brand-300 shadow-[0_14px_30px_-18px_rgb(43_134_191/0.35)]" : "ring-stone-200/80",
               )}
             >
               <span className="flex items-center justify-between gap-2">

@@ -27,12 +27,6 @@ export function BrandLoader({ label = "Loading", className }: { label?: string; 
             />
           ))}
         </div>
-        <svg viewBox="0 0 100 100" className="absolute right-0 top-0 size-14 drop-shadow-[0_6px_14px_rgb(191_58_43/0.3)]" aria-hidden>
-          <circle cx="50" cy="50" r="50" fill="#C80000" />
-          <path d="M51.5 4 L92 74 L11 74 Z" fill="#fff" />
-          <circle cx="51.5" cy="58.5" r="16.5" fill="#C80000" />
-          <rect x="35" y="74" width="33" height="2" fill="#C80000" />
-        </svg>
       </div>
       <p className="text-sm font-medium text-stone-500">
         {label}

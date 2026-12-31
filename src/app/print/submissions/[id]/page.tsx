@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import type { Route } from "next";
 import { notFound } from "next/navigation";
-import { Logo, Mark } from "@/components/brand";
+import { Logo } from "@/components/brand";
 import { PageSkeleton } from "@/components/ui";
 import { MODULE_LABEL, ROLE_LABEL, SUBMISSION_STATUS_LABEL } from "@/lib/constants";
 import { requireUser } from "@/lib/dal";
@@ -37,20 +37,17 @@ async function Document({ params, searchParams }: PageProps<"/print/submissions/
     <div className="min-h-dvh bg-stone-200/70 print:bg-white">
       <PrintToolbar backHref={`/submissions/${s.id}` as Route} auto={sp.auto === "1"} />
 
-      {/* Faint emblem watermark, repeated on every printed page. */}
-      <Mark className="pointer-events-none fixed left-1/2 top-1/2 hidden size-[120mm] -translate-x-1/2 -translate-y-1/2 opacity-[0.035] print:block" />
 
-      <article className="doc mx-auto my-8 w-[210mm] max-w-full bg-white text-[10.5pt] leading-snug text-ink shadow-[0_30px_60px_-30px_rgb(43_23_20/0.45)] print:my-0 print:shadow-none">
+      <article className="doc mx-auto my-8 w-[210mm] max-w-full bg-white text-[10.5pt] leading-snug text-ink shadow-[0_30px_60px_-30px_rgb(20_34_43/0.45)] print:my-0 print:shadow-none">
         <table className="w-full border-collapse">
           {/* Repeats at the top of every printed page */}
           <thead>
             <tr>
               <td className="p-0">
-                <div className="h-[3mm] bg-[linear-gradient(90deg,#860505,#c80000_35%,#e22004)]" />
+                <div className="h-[3mm] bg-[linear-gradient(90deg,#055586,#007bc8_35%,#048de2)]" />
                 <div className="flex items-center justify-between px-[14mm] pb-[3mm] pt-[6mm]">
                   <Logo className="max-w-[62mm]" priority />
                   <div className="text-right text-[8pt] leading-tight text-stone-500">
-                    <p className="font-semibold text-ink">Arman Financial Services Ltd.</p>
                     <p>Branch Expense Portal</p>
                   </div>
                 </div>
@@ -103,7 +100,7 @@ async function Document({ params, searchParams }: PageProps<"/print/submissions/
                 </section>
 
                 {/* Amount hero */}
-                <section className="mt-[5mm] flex items-end justify-between gap-6 rounded-xl bg-[linear-gradient(120deg,#c80000,#860505)] px-[7mm] py-[5mm] text-white print:[print-color-adjust:exact]">
+                <section className="mt-[5mm] flex items-end justify-between gap-6 rounded-xl bg-[linear-gradient(120deg,#007bc8,#055586)] px-[7mm] py-[5mm] text-white print:[print-color-adjust:exact]">
                   <div>
                     <p className="text-[8pt] font-semibold uppercase tracking-[0.16em] text-white/75">Amount claimed</p>
                     <p className="mt-1 font-display text-[24pt] font-extrabold leading-none tabular">{formatINR(s.amount)}</p>

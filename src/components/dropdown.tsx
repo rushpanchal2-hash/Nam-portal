@@ -172,9 +172,9 @@ export function Dropdown({
         onClick={() => (open ? list.current?.hidePopover() : show())}
         onKeyDown={onKeyDown}
         className={cn(
-          "group flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl bg-paper text-left text-sm shadow-[inset_0_1px_2px_rgb(43_23_20/0.06)] ring-1 ring-inset ring-stone-300 transition-[box-shadow,background-color] duration-150",
-          "hover:ring-brand-300 focus-visible:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:shadow-[0_0_0_4px_rgb(191_58_43/0.1)]",
-          "aria-expanded:bg-white aria-expanded:ring-2 aria-expanded:ring-brand-500 aria-expanded:shadow-[0_0_0_4px_rgb(191_58_43/0.1)]",
+          "group flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl bg-paper text-left text-sm shadow-[inset_0_1px_2px_rgb(20_34_43/0.06)] ring-1 ring-inset ring-stone-300 transition-[box-shadow,background-color] duration-150",
+          "hover:ring-brand-300 focus-visible:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:shadow-[0_0_0_4px_rgb(43_134_191/0.1)]",
+          "aria-expanded:bg-white aria-expanded:ring-2 aria-expanded:ring-brand-500 aria-expanded:shadow-[0_0_0_4px_rgb(43_134_191/0.1)]",
           "aria-invalid:ring-rose-400 disabled:cursor-not-allowed disabled:opacity-60",
           size === "sm" ? "h-9 px-3" : "h-11 px-3.5",
         )}
@@ -194,7 +194,7 @@ export function Dropdown({
         popover="auto"
         aria-labelledby={buttonId}
         onToggle={(e) => setOpen(e.newState === "open")}
-        className="dropdown-pop m-0 max-h-72 overflow-y-auto rounded-xl border-0 bg-white p-1.5 text-sm shadow-[0_20px_44px_-12px_rgb(43_23_20/0.35)] ring-1 ring-stone-900/10"
+        className="dropdown-pop m-0 max-h-72 overflow-y-auto rounded-xl border-0 bg-white p-1.5 text-sm shadow-[0_20px_44px_-12px_rgb(20_34_43/0.35)] ring-1 ring-stone-900/10"
       >
         {options.map((o, i) => {
           const isSelected = o.value === value;

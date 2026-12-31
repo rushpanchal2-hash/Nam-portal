@@ -3,15 +3,15 @@
  * lines, warm paper neutrals. Decorative only (aria-hidden). Designed for the light page hero.
  */
 
-const RED = "#C80000";
-const RED_DARK = "#A30000";
-const RED_LIGHT = "#FFE3DF";
-const INK = "#2B1714";
-const PAPER = "#FFFFFF";
-const LINE = "#E7DFD9";
-const GOLD = "#FFC24B";
-const GOLD_LIGHT = "#FFE7A8";
-const SKY = "#0EA5E9";
+const RED = "#007bc8";
+const RED_DARK = "#0065a3";
+const RED_LIGHT = "#dff3ff";
+const INK = "#14222b";
+const PAPER = "#ffffff";
+const LINE = "#e7dfd9";
+const GOLD = "#ffc24b";
+const GOLD_LIGHT = "#ffe7a8";
+const SKY = "#0ea5e9";
 const GREEN = "#059669";
 
 type ArtProps = { className?: string };
@@ -58,12 +58,12 @@ export function PettyCashArt({ className }: ArtProps) {
     <Svg className={className}>
       <SpeedLines x={6} y={52} widths={[54, 36, 64, 30]} />
       <g transform="rotate(-8 150 50)">
-        <rect x="104" y="24" width="96" height="46" rx="8" fill="#A7F3D0" />
-        <circle cx="152" cy="47" r="11" fill="#6EE7B7" />
+        <rect x="104" y="24" width="96" height="46" rx="8" fill="#a7f3d0" />
+        <circle cx="152" cy="47" r="11" fill="#6ee7b7" />
       </g>
       <g transform="rotate(4 150 60)">
-        <rect x="100" y="34" width="96" height="46" rx="8" fill="#D1FAE5" />
-        <circle cx="148" cy="57" r="11" fill="#A7F3D0" />
+        <rect x="100" y="34" width="96" height="46" rx="8" fill="#d1fae5" />
+        <circle cx="148" cy="57" r="11" fill="#a7f3d0" />
       </g>
       <rect x="84" y="58" width="128" height="78" rx="16" fill={RED} />
       <rect x="84" y="58" width="128" height="20" rx="10" fill={RED_DARK} />
@@ -72,7 +72,7 @@ export function PettyCashArt({ className }: ArtProps) {
       <Float>
         <circle cx="66" cy="110" r="20" fill={GOLD} />
         <circle cx="66" cy="110" r="14" fill={GOLD_LIGHT} />
-        <text x="66" y="117" textAnchor="middle" fontSize="18" fontWeight="800" fill="#B45309" fontFamily="var(--font-display)">
+        <text x="66" y="117" textAnchor="middle" fontSize="18" fontWeight="800" fill="#b45309" fontFamily="var(--font-display)">
           ₹
         </text>
       </Float>
@@ -92,7 +92,7 @@ export function RentArt({ className }: ArtProps) {
       ))}
       <rect x="100" y="76" width="34" height="64" rx="4" fill={INK} opacity="0.85" />
       <circle cx="127" cy="110" r="2.5" fill={GOLD} />
-      <rect x="144" y="76" width="46" height="34" rx="4" fill="#E0F2FE" stroke={LINE} />
+      <rect x="144" y="76" width="46" height="34" rx="4" fill="#e0f2fe" stroke={LINE} />
       <path d="M150 104 l12 -12 M164 104 l12 -12" stroke="#fff" strokeWidth="4" strokeLinecap="round" />
       <Float>
         <g transform="rotate(-18 52 96)">
@@ -167,7 +167,7 @@ export function ReportArt({ className }: ArtProps) {
       {[0, 1, 2, 3].map((r) => (
         <g key={r}>
           <rect x="82" y={56 + r * 18} width="34" height="8" rx="3" fill={LINE} />
-          <rect x="124" y={56 + r * 18} width="40" height="8" rx="3" fill={r % 2 ? LINE : "#D1FAE5"} />
+          <rect x="124" y={56 + r * 18} width="40" height="8" rx="3" fill={r % 2 ? LINE : "#d1fae5"} />
         </g>
       ))}
       <Float>
@@ -195,9 +195,9 @@ export function TeamArt({ className }: ArtProps) {
   return (
     <Svg className={className}>
       <SpeedLines x={6} y={56} widths={[46, 30, 56, 24]} />
-      <Person cx={96} cy={86} s={0.8} body={SKY} head="#FCD9B8" />
-      <Person cx={196} cy={86} s={0.8} body={GREEN} head="#E8B48F" />
-      <Person cx={146} cy={74} s={1.05} body={RED} head="#F2C29B" />
+      <Person cx={96} cy={86} s={0.8} body={SKY} head="#fcd9b8" />
+      <Person cx={196} cy={86} s={0.8} body={GREEN} head="#e8b48f" />
+      <Person cx={146} cy={74} s={1.05} body={RED} head="#f2c29b" />
       <Float>
         <rect x="160" y="108" width="54" height="22" rx="11" fill={INK} />
         <path d="M172 119 l4 4 l8 -8" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />

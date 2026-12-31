@@ -247,7 +247,7 @@ export function ImportUsers() {
                     drag ? "border-brand-500 bg-brand-50" : "border-stone-300 hover:border-brand-400 hover:bg-brand-50/40",
                   )}
                 >
-                  <span className="grid size-12 place-items-center rounded-2xl bg-brand-600 text-white shadow-[0_10px_22px_-10px_rgb(191_58_43/0.8)]">
+                  <span className="grid size-12 place-items-center rounded-2xl bg-brand-600 text-white shadow-[0_10px_22px_-10px_rgb(43_134_191/0.8)]">
                     <UploadCloud className="size-6" aria-hidden />
                   </span>
                   <span className="font-semibold text-ink">Drop your CSV here, or choose a file</span>

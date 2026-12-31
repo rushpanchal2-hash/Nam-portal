@@ -152,7 +152,7 @@ export function UserRowActions({
           id={menuId}
           role="menu"
           popover="auto"
-          className="m-0 w-52 rounded-xl border border-stone-200 bg-white p-1.5 text-left shadow-[0_18px_40px_-18px_rgb(43_23_20/0.45)]"
+          className="m-0 w-52 rounded-xl border border-stone-200 bg-white p-1.5 text-left shadow-[0_18px_40px_-18px_rgb(20_34_43/0.45)]"
         >
           <p className="truncate px-2.5 pb-1 pt-1 text-xs font-semibold text-stone-500">
             {user.username}

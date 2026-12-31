@@ -7,7 +7,7 @@ import type { Overview } from "@/server/submissions";
 import { cn } from "./ui";
 
 /** Module colours, validated for colour-blind separation (red vs teal, ΔE 17.6 deutan). */
-export const MODULE_COLOR: Record<Module, string> = { petty_cash: "#BF3A2B", rent: "#0A8A9E" };
+export const MODULE_COLOR: Record<Module, string> = { petty_cash: "#2b86bf", rent: "#d97706" };
 const MODULE_NAME: Record<Module, string> = { petty_cash: "Petty Cash", rent: "Rent" };
 
 /** Round an axis maximum up to a clean step (1, 2, 2.5 or 5 × 10ⁿ) with four intervals. */
@@ -127,7 +127,7 @@ export function MonthlyClaimsChart({
         {hover !== null ? (
           <div
             role="status"
-            className="pointer-events-none absolute top-0 z-10 w-48 -translate-x-1/2 rounded-xl bg-ink px-3 py-2.5 text-xs text-white shadow-[0_16px_32px_-12px_rgb(43_23_20/0.6)]"
+            className="pointer-events-none absolute top-0 z-10 w-48 -translate-x-1/2 rounded-xl bg-ink px-3 py-2.5 text-xs text-white shadow-[0_16px_32px_-12px_rgb(20_34_43/0.6)]"
             style={{ left: `clamp(6rem, calc(3rem + (100% - 3rem) * ${(hover + 0.5) / months.length}), calc(100% - 6rem))` }}
           >
             <p className="mb-1.5 font-semibold">{formatMonthKey(months[hover]!.key)}</p>

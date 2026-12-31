@@ -43,7 +43,7 @@ export function MissingBranches({ data, showCluster }: { data: MissingThisMonth;
           <span
             className={cn(
               "grid size-10 shrink-0 place-items-center rounded-xl text-white",
-              urgent ? "bg-brand-600 shadow-[0_8px_18px_-8px_rgb(191_58_43/0.8)]" : "bg-amber-500 shadow-[0_8px_18px_-8px_rgb(217_119_6/0.8)]",
+              urgent ? "bg-brand-600 shadow-[0_8px_18px_-8px_rgb(43_134_191/0.8)]" : "bg-amber-500 shadow-[0_8px_18px_-8px_rgb(217_119_6/0.8)]",
             )}
           >
             <TriangleAlert className="size-5" aria-hidden />

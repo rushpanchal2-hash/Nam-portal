@@ -67,7 +67,7 @@ export function PeriodPicker({ value, onChange, className, size = "sm" }: { valu
           "group flex w-full cursor-pointer items-center gap-2 rounded-xl px-3 text-left text-sm ring-1 ring-inset transition-[box-shadow,background-color] duration-150",
           size === "md" ? "h-11" : "h-9",
           "hover:ring-brand-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500",
-          "aria-expanded:bg-white aria-expanded:ring-2 aria-expanded:ring-brand-500 aria-expanded:shadow-[0_0_0_4px_rgb(191_58_43/0.1)]",
+          "aria-expanded:bg-white aria-expanded:ring-2 aria-expanded:ring-brand-500 aria-expanded:shadow-[0_0_0_4px_rgb(43_134_191/0.1)]",
           isAllTime(value) ? "bg-paper ring-stone-300" : "bg-brand-50/60 ring-brand-300",
         )}
       >
@@ -82,7 +82,7 @@ export function PeriodPicker({ value, onChange, className, size = "sm" }: { valu
         role="dialog"
         aria-label="Choose a period"
         onToggle={(e) => setOpen(e.newState === "open")}
-        className="dropdown-pop m-0 w-[min(34rem,calc(100vw-1rem))] overflow-hidden rounded-2xl border-0 bg-white p-0 text-sm shadow-[0_24px_60px_-16px_rgb(43_23_20/0.4)] ring-1 ring-stone-900/10"
+        className="dropdown-pop m-0 w-[min(34rem,calc(100vw-1rem))] overflow-hidden rounded-2xl border-0 bg-white p-0 text-sm shadow-[0_24px_60px_-16px_rgb(20_34_43/0.4)] ring-1 ring-stone-900/10"
       >
         <div className="h-1 bg-gradient-to-r from-brand-700 via-brand-500 to-amber-400" />
         <div className="flex flex-col sm:flex-row">
@@ -158,7 +158,7 @@ export function PeriodPicker({ value, onChange, className, size = "sm" }: { valu
                     className={cn(
                       "h-10 cursor-pointer rounded-lg text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:text-stone-300",
                       isStart || isEnd
-                        ? "bg-brand-600 font-bold text-white shadow-[0_6px_14px_-6px_rgb(191_58_43/0.8)]"
+                        ? "bg-brand-600 font-bold text-white shadow-[0_6px_14px_-6px_rgb(43_134_191/0.8)]"
                         : inside
                           ? "bg-brand-50 text-brand-800"
                           : !future && "text-stone-700 hover:bg-stone-100",

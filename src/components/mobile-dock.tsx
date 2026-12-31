@@ -6,7 +6,6 @@ import { usePathname, useRouter } from "next/navigation";
 import type { Route } from "next";
 import { ChevronRight, KeyRound, X } from "lucide-react";
 import { logoutAction } from "@/server/auth-actions";
-import { Mark } from "./brand";
 import type { NavSection } from "./nav";
 import { Avatar, SignOutButton } from "./shell";
 import { NAV_ICONS } from "./sidebar-nav";
@@ -128,18 +127,17 @@ export function MobileDock({
         aria-hidden={!open}
         inert={!open}
         className={cn(
-          "fixed inset-x-3 bottom-[calc(max(12px,env(safe-area-inset-bottom))+76px)] z-40 mx-auto max-w-md origin-bottom overflow-hidden rounded-[28px] bg-white shadow-[0_30px_70px_-20px_rgb(43_23_20/0.5)] ring-1 ring-stone-900/10 transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] sm:inset-x-6",
+          "fixed inset-x-3 bottom-[calc(max(12px,env(safe-area-inset-bottom))+76px)] z-40 mx-auto max-w-md origin-bottom overflow-hidden rounded-[28px] bg-white shadow-[0_30px_70px_-20px_rgb(20_34_43/0.5)] ring-1 ring-stone-900/10 transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] sm:inset-x-6",
           open ? "translate-y-0 scale-100 opacity-100" : "pointer-events-none translate-y-6 scale-[0.97] opacity-0",
         )}
       >
         {/* Account header on the brand surface */}
         <div className="relative flex items-center gap-3 border-b border-stone-100 bg-gradient-to-br from-brand-50 to-white px-4 py-4 text-ink">
           <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white shadow-sm ring-1 ring-stone-200">
-            <Mark className="size-8" />
           </span>
           <div className="min-w-0 flex-1 leading-tight">
             <p className="truncate font-display text-base font-bold">{user.username}</p>
-            <p className="text-xs text-stone-500">{user.roleLabel} · Arman Financial</p>
+            <p className="text-xs text-stone-500">{user.roleLabel} · CRM PORTAL</p>
           </div>
           <button
             type="button"
@@ -176,7 +174,7 @@ export function MobileDock({
                         <span
                           className={cn(
                             "grid size-9 place-items-center rounded-xl",
-                            active ? "bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-[0_6px_14px_-6px_rgb(191_58_43/0.7)]" : "bg-white text-brand-600 ring-1 ring-stone-200",
+                            active ? "bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-[0_6px_14px_-6px_rgb(43_134_191/0.7)]" : "bg-white text-brand-600 ring-1 ring-stone-200",
                           )}
                         >
                           <Icon className="size-[18px]" aria-hidden />
@@ -215,7 +213,7 @@ export function MobileDock({
       {/* The dock */}
       <nav
         aria-label="Primary"
-        className="fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom))] z-50 mx-auto max-w-md rounded-[26px] bg-white/90 p-1.5 shadow-[0_16px_40px_-10px_rgb(43_23_20/0.35)] ring-1 ring-stone-900/[0.08] backdrop-blur-xl sm:inset-x-6"
+        className="fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom))] z-50 mx-auto max-w-md rounded-[26px] bg-white/90 p-1.5 shadow-[0_16px_40px_-10px_rgb(20_34_43/0.35)] ring-1 ring-stone-900/[0.08] backdrop-blur-xl sm:inset-x-6"
       >
         <div className="relative grid h-14" style={{ gridTemplateColumns: `repeat(${tabs.length + 1}, minmax(0, 1fr))` }}>
           {/* Sliding brand pill under the active tab */}

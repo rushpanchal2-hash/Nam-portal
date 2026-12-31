@@ -55,7 +55,7 @@ function safe(v: string | null | undefined) {
 export async function buildApprovedReportXlsx(module: Module, period: Period) {
   const rows = await approvedReportRows(module, period);
   const total = rows.reduce((a, r) => a + Number(r.amount), 0);
-  const title = `Arman Financial Services Limited · Approved ${MODULE_LABEL[module]} Report (${periodLabel(period)})`;
+  const title = `CRM PORTAL · Approved ${MODULE_LABEL[module]} Report (${periodLabel(period)})`;
   const rent = module === "rent";
   // The Owner column exists only for Rent; Petty Cash has no owner, so the column is left out.
   const header = [
@@ -94,7 +94,7 @@ export async function buildApprovedReportXlsx(module: Module, period: Period) {
         [...Array<null>(n - 2).fill(null), { v: "Total Approved", s: "boldText" }, { v: total, s: "boldMoney" }],
       ],
     },
-    { creator: "Arman Financial Services Limited", title },
+    { creator: "CRM PORTAL", title },
   );
   return { buffer, count: rows.length };
 }

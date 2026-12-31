@@ -1,14 +1,14 @@
 /**
  * Custom SVG illustrations in the Arman visual language:
- * red (#C80000) emblem geometry, horizontal speed lines, warm paper neutrals.
+ * red (#007bc8) emblem geometry, horizontal speed lines, warm paper neutrals.
  * Decorative only (aria-hidden).
  */
 
-const RED = "#C80000";
-const RED_LIGHT = "#FFE3DF";
-const INK = "#2B1714";
-const PAPER = "#FFFFFF";
-const LINE = "#E7DFD9";
+const RED = "#007bc8";
+const RED_LIGHT = "#dff3ff";
+const INK = "#14222b";
+const PAPER = "#ffffff";
+const LINE = "#e7dfd9";
 
 function SpeedLines({ x, y, widths, gap = 9, color = RED, opacity = 1 }: { x: number; y: number; widths: number[]; gap?: number; color?: string; opacity?: number }) {
   const maxW = Math.max(...widths);
@@ -28,10 +28,10 @@ export function ApprovalFlowArt({ className }: { className?: string }) {
       <defs>
         <linearGradient id="af-card" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#fff" />
-          <stop offset="1" stopColor="#FFF6F4" />
+          <stop offset="1" stopColor="#f4fbff" />
         </linearGradient>
         <filter id="af-shadow" x="-20%" y="-20%" width="140%" height="160%">
-          <feDropShadow dx="0" dy="10" stdDeviation="12" floodColor="#5C0A07" floodOpacity="0.35" />
+          <feDropShadow dx="0" dy="10" stdDeviation="12" floodColor="#073b5c" floodOpacity="0.35" />
         </filter>
       </defs>
 
@@ -67,11 +67,6 @@ export function ApprovalFlowArt({ className }: { className?: string }) {
         <text x="166" y="123" textAnchor="middle" fontSize="10" fontWeight="700" fill={RED} fontFamily="var(--font-body)">
           ₹ 4,820
         </text>
-        <g transform="translate(224 102)">
-          <circle r="16" fill={RED} />
-          <path d="M0 -12 L11 7 L-11 7 Z" fill="#fff" />
-          <circle cy="2.5" r="4.6" fill={RED} />
-        </g>
       </g>
       <SpeedLines x={40} y={78} widths={[70, 50, 80, 40]} color="#fff" opacity={0.35} />
     </svg>
@@ -102,13 +97,13 @@ export function EmptyClaimsArt({ className }: { className?: string }) {
 export function LockedMonthArt({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 120 110" className={className} aria-hidden fill="none">
-      <rect x="14" y="18" width="80" height="78" rx="12" fill="#fff" stroke="#F3D9A4" strokeWidth="2" />
-      <rect x="14" y="18" width="80" height="22" rx="12" fill="#F59E0B" opacity="0.9" />
-      <rect x="14" y="30" width="80" height="10" fill="#F59E0B" opacity="0.9" />
+      <rect x="14" y="18" width="80" height="78" rx="12" fill="#fff" stroke="#f3d9a4" strokeWidth="2" />
+      <rect x="14" y="18" width="80" height="22" rx="12" fill="#f59e0b" opacity="0.9" />
+      <rect x="14" y="30" width="80" height="10" fill="#f59e0b" opacity="0.9" />
       <rect x="32" y="10" width="6" height="16" rx="3" fill={INK} opacity="0.7" />
       <rect x="70" y="10" width="6" height="16" rx="3" fill={INK} opacity="0.7" />
       {[0, 1, 2].map((r) =>
-        [0, 1, 2, 3].map((c) => <rect key={`${r}${c}`} x={26 + c * 15} y={50 + r * 13} width="9" height="7" rx="2" fill="#FDE7C2" />),
+        [0, 1, 2, 3].map((c) => <rect key={`${r}${c}`} x={26 + c * 15} y={50 + r * 13} width="9" height="7" rx="2" fill="#fde7c2" />),
       )}
       <g transform="translate(86 76)">
         <circle r="20" fill={RED} />
@@ -124,7 +119,7 @@ export function SuccessArt({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 160 100" className={className} aria-hidden fill="none">
       <SpeedLines x={8} y={30} widths={[60, 42, 70, 36]} color={RED} opacity={0.25} gap={11} />
-      <circle cx="110" cy="50" r="38" fill="#ECFDF5" />
+      <circle cx="110" cy="50" r="38" fill="#ecfdf5" />
       <circle cx="110" cy="50" r="28" fill="#059669" />
       <path d="M97 50 l9 9 l17 -18" stroke="#fff" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
@@ -146,9 +141,9 @@ export function LedgerArt({ className }: { className?: string }) {
         <rect x="182" y="100" width="20" height="6" rx="3" fill={RED} opacity="0.4" />
       </g>
       <g className="animate-float" style={{ transformBox: "fill-box" }}>
-        <circle cx="120" cy="112" r="30" fill="#FFC24B" />
-        <circle cx="120" cy="112" r="23" fill="#FFD77A" />
-        <text x="120" y="121" textAnchor="middle" fontSize="26" fontWeight="800" fill="#B45309" fontFamily="var(--font-display)">
+        <circle cx="120" cy="112" r="30" fill="#ffc24b" />
+        <circle cx="120" cy="112" r="23" fill="#ffd77a" />
+        <text x="120" y="121" textAnchor="middle" fontSize="26" fontWeight="800" fill="#b45309" fontFamily="var(--font-display)">
           ₹
         </text>
       </g>

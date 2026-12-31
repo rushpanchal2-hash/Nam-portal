@@ -46,7 +46,7 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["@node-rs/argon2", "pg"],
   // Files the claim PDF reads at runtime, so they ship with the serverless function.
   outputFileTracingIncludes: {
-    "/api/submissions/[id]/pdf": ["./src/server/fonts/**", "./public/brand/arman-logo.png"],
+    "/api/submissions/[id]/pdf": ["./src/server/fonts/**"],
   },
   experimental: {
     serverActions: {

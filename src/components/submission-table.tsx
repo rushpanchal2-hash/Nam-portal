@@ -252,7 +252,7 @@ export function SubmissionTable({
                       href={href}
                       aria-label={`Open ${r.code}`}
                       title={`Open ${r.code}`}
-                      className="group/view inline-grid size-9 place-items-center rounded-full border border-brand-100 bg-brand-50 text-brand-700 transition-[background-color,color,border-color,box-shadow,transform] duration-200 hover:-translate-y-px hover:border-brand-600 hover:bg-brand-600 hover:text-white hover:shadow-[0_8px_18px_-8px_rgb(191_58_43/0.6)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 active:translate-y-0"
+                      className="group/view inline-grid size-9 place-items-center rounded-full border border-brand-100 bg-brand-50 text-brand-700 transition-[background-color,color,border-color,box-shadow,transform] duration-200 hover:-translate-y-px hover:border-brand-600 hover:bg-brand-600 hover:text-white hover:shadow-[0_8px_18px_-8px_rgb(43_134_191/0.6)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 active:translate-y-0"
                     >
                       <Eye
                         className="size-4 transition-transform duration-200 group-hover/view:scale-110"

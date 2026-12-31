@@ -249,7 +249,7 @@ async function Dashboard({ searchParams }: PageProps<"/dashboard">) {
       <ReminderBanner items={reminders} />
       {missing ? <MissingBranches data={missing} showCluster={manyClusters} /> : null}
 
-      <section className="relative mb-6 overflow-hidden rounded-3xl bg-[radial-gradient(130%_140%_at_0%_0%,#ffffff_0%,#fdf3ef_55%,#f8e3dc_100%)] px-6 py-7 ring-1 ring-brand-100 shadow-[0_20px_44px_-30px_rgb(128_40_31/0.35)] animate-rise sm:px-10 sm:py-9">
+      <section className="relative mb-6 overflow-hidden rounded-3xl bg-[radial-gradient(130%_140%_at_0%_0%,#ffffff_0%,#eff8fd_55%,#dcedf8_100%)] px-6 py-7 ring-1 ring-brand-100 shadow-[0_20px_44px_-30px_rgb(31_91_128/0.35)] animate-rise sm:px-10 sm:py-9">
         <span aria-hidden className="absolute inset-y-0 left-0 w-1.5 bg-gradient-to-b from-brand-400 to-brand-700" />
         <LedgerArt className="pointer-events-none absolute -bottom-2 right-6 hidden h-40 w-auto opacity-90 xl:block" />
         <div className="relative flex flex-wrap items-end justify-between gap-4">
@@ -333,7 +333,7 @@ function ClusterTable({ rows, period }: { rows: ClusterRow[]; period: Period }) 
 function QuickLink({ href, icon, title, text }: { href: Route; icon: React.ReactNode; title: string; text: string }) {
   return (
     <Link href={href} className="group block rounded-2xl focus-visible:outline-offset-4">
-      <Card className="relative flex items-center gap-4 overflow-hidden p-6 transition-[box-shadow,transform] duration-200 group-hover:-translate-y-0.5 group-hover:shadow-[0_20px_40px_-20px_rgb(128_40_31/0.3)]">
+      <Card className="relative flex items-center gap-4 overflow-hidden p-6 transition-[box-shadow,transform] duration-200 group-hover:-translate-y-0.5 group-hover:shadow-[0_20px_40px_-20px_rgb(31_91_128/0.3)]">
         <span className="grid size-11 place-items-center rounded-xl bg-brand-50 text-brand-600">{icon}</span>
         <div className="flex-1">
           <p className="font-display text-lg font-bold text-ink">{title}</p>

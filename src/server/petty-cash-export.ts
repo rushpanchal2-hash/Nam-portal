@@ -111,7 +111,7 @@ export async function buildPettyCashWorkbook(user: SessionUser, opts: { period: 
   const sheets: SheetSpec[] = branches.map((b, bi) => {
     const lastCol = col(2 + months.length * 2);
     const rows: Cell[][] = [
-      [{ v: "Arman Financial Services Limited", s: "title" }],
+      [{ v: "CRM PORTAL", s: "title" }],
       [{ v: `Branch Petty Cash Expenses · Branch Name: ${b.username}`, s: "boldText" }],
       [{ v: generated, s: "note" }],
       [
@@ -151,9 +151,9 @@ export async function buildPettyCashWorkbook(user: SessionUser, opts: { period: 
     return { name: names[bi]!, rows, merges, freezeRows: 5, freezeCols: 3, widths: [8, 28, 40, ...months.flatMap(() => [10, 13])] };
   });
 
-  const title = `Arman Financial Services Limited · Petty Cash · ${periodLabel(opts.period)}`;
+  const title = `CRM PORTAL · Petty Cash · ${periodLabel(opts.period)}`;
   const buffer = buildXlsx(sheets.length ? sheets : [{ name: "Petty Cash", rows: [[{ v: "No branches match these filters.", s: "note" }]] }], {
-    creator: "Arman Financial Services Limited",
+    creator: "CRM PORTAL",
     title,
   });
   return { buffer, claims: claims.length, branches: branches.length };

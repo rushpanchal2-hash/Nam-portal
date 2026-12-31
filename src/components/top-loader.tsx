@@ -75,7 +75,7 @@ export function TopLoader() {
       >
         {/* Bright streak at the head, like the emblem's speed lines */}
         <div className="absolute right-0 top-0 h-full w-24 bg-gradient-to-r from-transparent to-white/80" />
-        <div className="absolute -right-1 top-1/2 size-2 -translate-y-1/2 rounded-full bg-brand-500 shadow-[0_0_12px_3px_rgb(226_32_4/0.6)]" />
+        <div className="absolute -right-1 top-1/2 size-2 -translate-y-1/2 rounded-full bg-brand-500 shadow-[0_0_12px_3px_rgb(4_141_226/0.6)]" />
       </div>
     </div>
   );

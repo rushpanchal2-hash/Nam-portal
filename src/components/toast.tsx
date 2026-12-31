@@ -97,7 +97,7 @@ function ToastCard({ toast: t }: { toast: Toast }) {
   return (
     <div
       role={t.tone === "error" ? "alert" : "status"}
-      className="toast-in pointer-events-auto relative flex items-start gap-3 overflow-hidden rounded-2xl bg-white py-3.5 pl-4 pr-10 shadow-[0_24px_48px_-16px_rgb(43_23_20/0.4)] ring-1 ring-stone-900/10"
+      className="toast-in pointer-events-auto relative flex items-start gap-3 overflow-hidden rounded-2xl bg-white py-3.5 pl-4 pr-10 shadow-[0_24px_48px_-16px_rgb(20_34_43/0.4)] ring-1 ring-stone-900/10"
     >
       <span className={cn("grid size-9 shrink-0 place-items-center rounded-full", iconBg)}>
         <Icon className="size-[1.1rem]" aria-hidden />

@@ -86,7 +86,7 @@ export function LimitsForm({ groups, saved }: { groups: Group[]; saved: Record<s
           {state.message}
         </Alert>
       ) : null}
-      <div className="sticky bottom-24 z-20 mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white/95 px-5 py-3 shadow-[0_12px_32px_-16px_rgb(43_23_20/0.35)] ring-1 ring-stone-200 lg:bottom-4">
+      <div className="sticky bottom-24 z-20 mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white/95 px-5 py-3 shadow-[0_12px_32px_-16px_rgb(20_34_43/0.35)] ring-1 ring-stone-200 lg:bottom-4">
         <p className="text-sm text-stone-600">
           {changed.length ? `${changed.length} unsaved ${changed.length === 1 ? "change" : "changes"}. ` : "No unsaved changes. "}
           <span className="text-stone-400">Applies to new claims only.</span>

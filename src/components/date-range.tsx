@@ -114,7 +114,7 @@ export function DateRangePicker({ from, to, onChange, className }: Range & { onC
         className={cn(
           "group flex h-9 w-full cursor-pointer items-center gap-2 rounded-xl bg-paper px-3 text-left text-sm ring-1 ring-inset transition-[box-shadow,background-color] duration-150",
           "hover:ring-brand-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500",
-          "aria-expanded:bg-white aria-expanded:ring-2 aria-expanded:ring-brand-500 aria-expanded:shadow-[0_0_0_4px_rgb(191_58_43/0.1)]",
+          "aria-expanded:bg-white aria-expanded:ring-2 aria-expanded:ring-brand-500 aria-expanded:shadow-[0_0_0_4px_rgb(43_134_191/0.1)]",
           label ? "bg-brand-50/60 ring-brand-300" : "ring-stone-300",
         )}
       >
@@ -129,7 +129,7 @@ export function DateRangePicker({ from, to, onChange, className }: Range & { onC
         role="dialog"
         aria-label="Choose a date range"
         onToggle={(e) => setOpen(e.newState === "open")}
-        className="dropdown-pop m-0 w-[min(36rem,calc(100vw-1rem))] overflow-hidden rounded-2xl border-0 bg-white p-0 text-sm shadow-[0_24px_60px_-16px_rgb(43_23_20/0.4)] ring-1 ring-stone-900/10"
+        className="dropdown-pop m-0 w-[min(36rem,calc(100vw-1rem))] overflow-hidden rounded-2xl border-0 bg-white p-0 text-sm shadow-[0_24px_60px_-16px_rgb(20_34_43/0.4)] ring-1 ring-stone-900/10"
       >
         <div className="h-1 bg-gradient-to-r from-brand-700 via-brand-500 to-amber-400" />
         <div className="flex flex-col sm:flex-row">
@@ -248,7 +248,7 @@ export function DateRangePicker({ from, to, onChange, className }: Range & { onC
                     <span
                       className={cn(
                         "mx-auto grid size-9 place-items-center rounded-lg",
-                        isStart || isEnd ? "bg-brand-600 font-bold text-white shadow-[0_6px_14px_-6px_rgb(191_58_43/0.8)]" : !future && "hover:bg-stone-100",
+                        isStart || isEnd ? "bg-brand-600 font-bold text-white shadow-[0_6px_14px_-6px_rgb(43_134_191/0.8)]" : !future && "hover:bg-stone-100",
                         key === today && !isStart && !isEnd && "font-bold text-brand-600 ring-1 ring-inset ring-brand-200",
                       )}
                     >

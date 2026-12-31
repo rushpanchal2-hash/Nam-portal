@@ -54,7 +54,7 @@ export function AttachmentGallery({ files }: { files: GalleryFile[] }) {
             <button
               type="button"
               onClick={() => open(i)}
-              className="group block w-full cursor-zoom-in overflow-hidden rounded-xl bg-white text-left ring-1 ring-stone-200 transition-[box-shadow,transform] hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-18px_rgb(43_23_20/0.5)] hover:ring-brand-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+              className="group block w-full cursor-zoom-in overflow-hidden rounded-xl bg-white text-left ring-1 ring-stone-200 transition-[box-shadow,transform] hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-18px_rgb(20_34_43/0.5)] hover:ring-brand-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
             >
               <span className="relative grid aspect-[4/3] place-items-center overflow-hidden bg-stone-100">
                 {isImage(f) ? (
@@ -81,7 +81,7 @@ export function AttachmentGallery({ files }: { files: GalleryFile[] }) {
         aria-label={current ? `Preview of ${current.name}` : "Preview"}
         onClose={() => setIndex(null)}
         onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
-        className="lightbox m-0 size-full whitespace-normal max-h-none max-w-none bg-transparent p-0 backdrop:bg-[rgb(20_10_8/0.88)] backdrop:backdrop-blur-sm"
+        className="lightbox m-0 size-full whitespace-normal max-h-none max-w-none bg-transparent p-0 backdrop:bg-[rgb(8_15_20/0.88)] backdrop:backdrop-blur-sm"
       >
         {current ? (
           <div className="pointer-events-none flex size-full flex-col">

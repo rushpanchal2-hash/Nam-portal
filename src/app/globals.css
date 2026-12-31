@@ -5,20 +5,19 @@
   --font-display: var(--font-display-face), var(--font-body), ui-sans-serif, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
-  /* Soft warm red for the interface. The logo keeps its own #C80000; the UI uses a calmer brick red
-     so large surfaces feel like a finance product, not a telecom one. 600 on white is 5.4:1. */
-  --color-brand-50: #fdf6f4;
-  --color-brand-100: #fbeae6;
-  --color-brand-200: #f5d2ca;
-  --color-brand-300: #ebafa3;
-  --color-brand-400: #de8170;
-  --color-brand-500: #cc4632;
-  --color-brand-600: #b72a1c;
-  --color-brand-700: #982317;
-  --color-brand-800: #7a1f15;
-  --color-brand-900: #5f1f19;
+  /* Light blue theme. 600 and darker keep white text readable. */
+  --color-brand-50: #f0f9ff;
+  --color-brand-100: #e0f2fe;
+  --color-brand-200: #bae6fd;
+  --color-brand-300: #7dd3fc;
+  --color-brand-400: #38bdf8;
+  --color-brand-500: #0ea5e9;
+  --color-brand-600: #0277b5;
+  --color-brand-700: #0369a1;
+  --color-brand-800: #075985;
+  --color-brand-900: #0c4a6e;
   /* Warm charcoal for text */
-  --color-ink: #2d2422;
+  --color-ink: #22292d;
   --color-paper: #f5f0ed;
 
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
@@ -68,8 +67,8 @@
     @apply bg-paper text-stone-900;
     /* Soft brand glow at the top of every page */
     background-image:
-      radial-gradient(60rem 22rem at 85% -8rem, rgb(191 58 43 / 0.07), transparent 70%),
-      radial-gradient(40rem 18rem at 10% -6rem, rgb(226 32 4 / 0.05), transparent 70%);
+      radial-gradient(60rem 22rem at 85% -8rem, rgb(43 134 191 / 0.07), transparent 70%),
+      radial-gradient(40rem 18rem at 10% -6rem, rgb(4 141 226 / 0.05), transparent 70%);
     background-repeat: no-repeat;
     background-attachment: fixed;
   }
@@ -95,7 +94,7 @@
     animation: pop 240ms var(--ease-out-quint) both;
   }
   dialog::backdrop {
-    background: rgb(43 23 20 / 0.42);
+    background: rgb(20 34 43 / 0.42);
     backdrop-filter: blur(3px);
     animation: fade 200ms ease-out both;
   }
@@ -120,7 +119,7 @@
 
 /* Branded shimmer for skeletons: warm sand with a faint red sheen. */
 @utility shimmer {
-  background-image: linear-gradient(100deg, #efe9e4 30%, #f8eeea 45%, #fbe7e3 50%, #f8eeea 55%, #efe9e4 70%);
+  background-image: linear-gradient(100deg, #efe9e4 30%, #eaf3f8 45%, #e3f2fb 50%, #eaf3f8 55%, #efe9e4 70%);
   background-size: 200% 100%;
   animation: var(--animate-shimmer);
 }
@@ -146,7 +145,7 @@
   }
   .print-plain {
     box-shadow: none !important;
-    border-color: #e7e5e4 !important;
+    border-color: #e4e6e7 !important;
   }
   /* Zero page margin hides the browser's URL/date header; documents pad themselves. */
   @page {
@@ -243,10 +242,10 @@ input[type="number"]::-webkit-inner-spin-button {
 /* Deep maroon surface with the emblem's speed lines, faint. */
 .sidebar-surface {
   background:
-    radial-gradient(120% 45% at 0% 0%, rgb(214 70 50 / 0.28), transparent 65%),
-    radial-gradient(90% 35% at 100% 100%, rgb(191 58 43 / 0.18), transparent 70%),
+    radial-gradient(120% 45% at 0% 0%, rgb(50 151 214 / 0.28), transparent 65%),
+    radial-gradient(90% 35% at 100% 100%, rgb(43 134 191 / 0.18), transparent 70%),
     repeating-linear-gradient(0deg, rgb(255 255 255 / 0.025) 0 1px, transparent 1px 14px),
-    linear-gradient(180deg, #3a1813 0%, #4a1b14 55%, #571c13 100%);
+    linear-gradient(180deg, #132b3a 0%, #14354a 55%, #133d57 100%);
 }
 
 /* Title bar popovers (alerts, account). */
@@ -400,5 +399,5 @@ dialog.lightbox[open] {
   translate: 0 -50%;
   width: 3rem;
   height: 3rem;
-  background: rgb(20 10 8 / 0.55);
+  background: rgb(8 15 20 / 0.55);
 }

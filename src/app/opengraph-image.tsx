@@ -2,19 +2,17 @@ import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
-export const alt = "Arman Financial Branch Expense Portal: Petty Cash and Rent approvals from branch to Head Office";
+export const alt = "CRM PORTAL Branch Expense Portal: Petty Cash and Rent approvals from branch to Head Office";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 /** Branded link preview (WhatsApp, LinkedIn, X, Slack). Rendered once at build time. */
 export default async function Image() {
-  const [display, body, bodyBold, logo] = await Promise.all([
+  const [display, body, bodyBold] = await Promise.all([
     readFile(join(process.cwd(), "src/app/_og/Archivo-ExtraBold.ttf")),
     readFile(join(process.cwd(), "src/app/_og/InstrumentSans-Medium.ttf")),
     readFile(join(process.cwd(), "src/app/_og/InstrumentSans-Bold.ttf")),
-    readFile(join(process.cwd(), "public/brand/arman-logo.png")),
   ]);
-  const logoSrc = `data:image/png;base64,${logo.toString("base64")}`;
 
   const steps = ["Branch", "Area Manager", "Head Office"];
   const pills = ["Petty Cash", "Rent", "Bills & receipts", "Monthly reports"];
@@ -29,7 +27,7 @@ export default async function Image() {
           position: "relative",
           fontFamily: "Instrument Sans",
           color: "#fff",
-          background: "linear-gradient(135deg, #2b1714 0%, #3a0f0b 50%, #5c0a07 100%)",
+          background: "linear-gradient(135deg, #14222b 0%, #0b283a 50%, #073b5c 100%)",
           overflow: "hidden",
         }}
       >
@@ -41,7 +39,7 @@ export default async function Image() {
             left: 0,
             width: 1200,
             height: 630,
-            background: "radial-gradient(circle at 8% 0%, rgba(226,32,4,0.5) 0%, rgba(226,32,4,0.18) 35%, rgba(226,32,4,0) 62%)",
+            background: "radial-gradient(circle at 8% 0%, rgba(4,141,226,0.5) 0%, rgba(4,141,226,0.18) 35%, rgba(4,141,226,0) 62%)",
             display: "flex",
           }}
         />
@@ -62,25 +60,11 @@ export default async function Image() {
           />
         ))}
         {/* left brand bar */}
-        <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 14, background: "linear-gradient(180deg, #e22004, #c80000, #860505)", display: "flex" }} />
+        <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 14, background: "linear-gradient(180deg, #048de2, #007bc8, #055586)", display: "flex" }} />
 
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "64px 72px 56px 86px", width: "100%" }}>
-          {/* logo plate */}
-          <div style={{ display: "flex" }}>
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                background: "#fff",
-                borderRadius: 22,
-                padding: "22px 30px",
-                boxShadow: "0 20px 50px rgba(0,0,0,0.35)",
-              }}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={logoSrc} width={477} height={48} alt="" />
-            </div>
-          </div>
+          {/* name */}
+          <div style={{ display: "flex", fontFamily: "Archivo", fontSize: 40 }}>CRM PORTAL</div>
 
           {/* headline */}
           <div style={{ display: "flex", flexDirection: "column" }}>
@@ -103,7 +87,7 @@ export default async function Image() {
                       fontFamily: "Instrument Sans Bold",
                       fontSize: 24,
                       background: i === steps.length - 1 ? "#ffffff" : "rgba(255,255,255,0.12)",
-                      color: i === steps.length - 1 ? "#a30000" : "#fff",
+                      color: i === steps.length - 1 ? "#0065a3" : "#fff",
                       border: "2px solid rgba(255,255,255,0.22)",
                     }}
                   >
@@ -116,8 +100,8 @@ export default async function Image() {
                         alignItems: "center",
                         justifyContent: "center",
                         fontSize: 17,
-                        background: i === steps.length - 1 ? "#c80000" : "rgba(255,255,255,0.9)",
-                        color: i === steps.length - 1 ? "#fff" : "#860505",
+                        background: i === steps.length - 1 ? "#007bc8" : "rgba(255,255,255,0.9)",
+                        color: i === steps.length - 1 ? "#fff" : "#055586",
                       }}
                     >
                       {i === steps.length - 1 ? (
@@ -154,7 +138,7 @@ export default async function Image() {
               ))}
             </div>
             <div style={{ display: "flex", fontSize: 19, color: "rgba(255,255,255,0.6)" }}>
-              by&nbsp;<span style={{ fontFamily: "Instrument Sans Bold", color: "#fff" }}>Worklancio</span>
+              by&nbsp;<span style={{ fontFamily: "Instrument Sans Bold", color: "#fff" }}>Rushil Panchal</span>
             </div>
           </div>
         </div>

@@ -8,7 +8,7 @@ export const cn = clsx;
 /* Buttons ---------------------------------------------------------------- */
 
 const buttonVariants = {
-  primary: "bg-gradient-to-b from-brand-500 to-brand-600 text-white shadow-[0_1px_0_rgb(255_255_255/0.25)_inset,0_6px_16px_-6px_rgb(191_58_43/0.6)] hover:from-brand-600 hover:to-brand-700",
+  primary: "bg-gradient-to-b from-brand-500 to-brand-600 text-white shadow-[0_1px_0_rgb(255_255_255/0.25)_inset,0_6px_16px_-6px_rgb(43_134_191/0.6)] hover:from-brand-600 hover:to-brand-700",
   secondary: "bg-white text-stone-700 ring-1 ring-inset ring-stone-200 hover:bg-stone-50 hover:ring-stone-300 shadow-sm",
   success: "bg-gradient-to-b from-emerald-500 to-emerald-600 text-white shadow-[0_1px_0_rgb(255_255_255/0.25)_inset,0_6px_16px_-6px_rgb(5_150_105/0.55)] hover:from-emerald-600 hover:to-emerald-700",
   danger: "bg-white text-brand-700 ring-1 ring-inset ring-brand-200 hover:bg-brand-50 hover:ring-brand-300",
@@ -43,9 +43,9 @@ export function Button({ variant = "primary", size = "md", className, type = "bu
 
 const control = cn(
   "block w-full rounded-xl border-0 bg-paper px-3.5 py-2 text-sm text-ink caret-brand-600",
-  "shadow-[inset_0_1px_2px_rgb(43_23_20/0.06)] ring-1 ring-inset ring-stone-300",
+  "shadow-[inset_0_1px_2px_rgb(20_34_43/0.06)] ring-1 ring-inset ring-stone-300",
   "transition-[box-shadow,background-color] duration-150 placeholder:text-stone-400 selection:bg-brand-100",
-  "hover:ring-brand-300 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:shadow-[0_0_0_4px_rgb(191_58_43/0.1)]",
+  "hover:ring-brand-300 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:shadow-[0_0_0_4px_rgb(43_134_191/0.1)]",
   "disabled:cursor-not-allowed disabled:opacity-60 read-only:bg-stone-100/70 read-only:text-stone-600 read-only:hover:ring-stone-300",
   "aria-invalid:bg-rose-50/40 aria-invalid:ring-rose-400",
 );
@@ -107,7 +107,7 @@ export function Checkbox({ label, className, ...props }: Omit<ComponentProps<"in
       <span className="relative grid size-5 shrink-0 place-items-center">
         <input
           type="checkbox"
-          className="peer size-5 cursor-pointer appearance-none rounded-md bg-paper shadow-[inset_0_1px_2px_rgb(43_23_20/0.08)] ring-1 ring-inset ring-stone-300 transition-[background-color,box-shadow] duration-150 group-hover:ring-brand-400 checked:bg-gradient-to-b checked:from-brand-500 checked:to-brand-700 checked:ring-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:shadow-[0_0_0_4px_rgb(191_58_43/0.12)] disabled:cursor-not-allowed disabled:opacity-50"
+          className="peer size-5 cursor-pointer appearance-none rounded-md bg-paper shadow-[inset_0_1px_2px_rgb(20_34_43/0.08)] ring-1 ring-inset ring-stone-300 transition-[background-color,box-shadow] duration-150 group-hover:ring-brand-400 checked:bg-gradient-to-b checked:from-brand-500 checked:to-brand-700 checked:ring-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:shadow-[0_0_0_4px_rgb(43_134_191/0.12)] disabled:cursor-not-allowed disabled:opacity-50"
           {...props}
         />
         <svg viewBox="0 0 16 16" aria-hidden className="pointer-events-none absolute size-3.5 scale-50 text-white opacity-0 transition-[opacity,transform] duration-150 peer-checked:scale-100 peer-checked:opacity-100">
@@ -154,7 +154,7 @@ export function Field({
 /* Surfaces ------------------------------------------------------------------ */
 
 export function Card({ className, ...props }: ComponentProps<"div">) {
-  return <div className={cn("rounded-2xl bg-white shadow-[0_1px_2px_rgb(43_23_20/0.04),0_12px_32px_-16px_rgb(43_23_20/0.14)] ring-1 ring-stone-900/[0.05] animate-rise print-plain", className)} {...props} />;
+  return <div className={cn("rounded-2xl bg-white shadow-[0_1px_2px_rgb(20_34_43/0.04),0_12px_32px_-16px_rgb(20_34_43/0.14)] ring-1 ring-stone-900/[0.05] animate-rise print-plain", className)} {...props} />;
 }
 
 export function CardHeader({ title, description, actions }: { title: ReactNode; description?: ReactNode; actions?: ReactNode }) {
@@ -172,8 +172,8 @@ export function CardHeader({ title, description, actions }: { title: ReactNode; 
 /** Branded page hero: warm gradient band, title, description, actions and a page illustration. */
 export function PageHeader({ title, description, actions, art }: { title: ReactNode; description?: ReactNode; actions?: ReactNode; art?: ReactNode }) {
   return (
-    <section className="relative mb-5 overflow-hidden rounded-3xl sm:mb-8 bg-[radial-gradient(110%_140%_at_100%_0%,#ffe3df_0%,#fff4f1_38%,#ffffff_72%)] px-5 py-5 sm:px-6 sm:py-6 shadow-[0_1px_2px_rgb(43_23_20/0.04),0_10px_28px_-22px_rgb(43_23_20/0.22)] ring-1 ring-brand-100/80 animate-rise sm:px-8 sm:py-7 print-plain">
-      <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.5] [background:repeating-linear-gradient(0deg,rgb(191_58_43/0.035)_0_1px,transparent_1px_12px)]" />
+    <section className="relative mb-5 overflow-hidden rounded-3xl sm:mb-8 bg-[radial-gradient(110%_140%_at_100%_0%,#dff3ff_0%,#f1faff_38%,#ffffff_72%)] px-5 py-5 sm:px-6 sm:py-6 shadow-[0_1px_2px_rgb(20_34_43/0.04),0_10px_28px_-22px_rgb(20_34_43/0.22)] ring-1 ring-brand-100/80 animate-rise sm:px-8 sm:py-7 print-plain">
+      <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.5] [background:repeating-linear-gradient(0deg,rgb(43_134_191/0.035)_0_1px,transparent_1px_12px)]" />
       <div aria-hidden className="absolute inset-y-0 left-0 w-1.5 bg-gradient-to-b from-brand-500 via-brand-600 to-brand-800" />
       <div className="relative flex items-center justify-between gap-6">
         <div className="min-w-0 max-w-2xl">

@@ -37,7 +37,7 @@ export function RefreshButton({ className }: { className?: string }) {
       title="Refresh data"
       aria-busy={pending}
       className={cn(
-        "group relative grid size-10 shrink-0 cursor-pointer place-items-center rounded-xl bg-white text-stone-700 shadow-[0_1px_2px_rgb(43_23_20/0.06),0_6px_14px_-8px_rgb(43_23_20/0.28)] ring-1 ring-stone-300/80 transition-[background-color,color,box-shadow,transform] hover:bg-brand-50 hover:text-brand-700 hover:ring-brand-300 active:scale-95",
+        "group relative grid size-10 shrink-0 cursor-pointer place-items-center rounded-xl bg-white text-stone-700 shadow-[0_1px_2px_rgb(20_34_43/0.06),0_6px_14px_-8px_rgb(20_34_43/0.28)] ring-1 ring-stone-300/80 transition-[background-color,color,box-shadow,transform] hover:bg-brand-50 hover:text-brand-700 hover:ring-brand-300 active:scale-95",
         pending && "bg-brand-50 text-brand-700 ring-brand-200",
         className,
       )}

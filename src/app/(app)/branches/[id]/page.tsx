@@ -40,7 +40,7 @@ async function Branch({ params }: PageProps<"/branches/[id]">) {
       </Link>
 
       {/* Hero */}
-      <section className="relative mb-6 overflow-hidden rounded-3xl bg-[radial-gradient(130%_140%_at_0%_0%,#ffffff_0%,#fdf3ef_55%,#f8e3dc_100%)] px-6 py-7 ring-1 ring-brand-100 shadow-[0_20px_44px_-30px_rgb(128_40_31/0.35)] animate-rise sm:px-10 sm:py-8">
+      <section className="relative mb-6 overflow-hidden rounded-3xl bg-[radial-gradient(130%_140%_at_0%_0%,#ffffff_0%,#eff8fd_55%,#dcedf8_100%)] px-6 py-7 ring-1 ring-brand-100 shadow-[0_20px_44px_-30px_rgb(31_91_128/0.35)] animate-rise sm:px-10 sm:py-8">
         <span aria-hidden className="absolute inset-y-0 left-0 w-1.5 bg-gradient-to-b from-brand-400 to-brand-700" />
         <BranchEmblem className="pointer-events-none absolute -bottom-6 right-4 hidden h-44 w-auto opacity-90 lg:block" />
         <div className="relative flex flex-wrap items-end justify-between gap-5">
@@ -353,19 +353,19 @@ function BranchEmblem({ className }: { className?: string }) {
     <svg viewBox="0 0 220 170" className={className} aria-hidden fill="none">
       <g opacity="0.22">
         {[70, 52, 86, 40].map((w, i) => (
-          <rect key={i} x={10 + (86 - w)} y={56 + i * 14} width={w} height={5} rx={2.5} fill="#C80000" />
+          <rect key={i} x={10 + (86 - w)} y={56 + i * 14} width={w} height={5} rx={2.5} fill="#007bc8" />
         ))}
       </g>
-      <rect x="92" y="62" width="112" height="96" rx="12" fill="#2B1714" opacity="0.08" />
-      <rect x="88" y="56" width="112" height="96" rx="12" fill="#fff" stroke="#E7DFD9" />
-      <path d="M84 56 L98 26 H190 L204 56 Z" fill="#C80000" />
+      <rect x="92" y="62" width="112" height="96" rx="12" fill="#14222b" opacity="0.08" />
+      <rect x="88" y="56" width="112" height="96" rx="12" fill="#fff" stroke="#e7dfd9" />
+      <path d="M84 56 L98 26 H190 L204 56 Z" fill="#007bc8" />
       {[0, 1, 2, 3].map((i) => (
-        <path key={i} d={`M${88 + i * 28} 56 a14 12 0 0 0 28 0`} fill={i % 2 ? "#A30000" : "#FFE3DF"} />
+        <path key={i} d={`M${88 + i * 28} 56 a14 12 0 0 0 28 0`} fill={i % 2 ? "#0065a3" : "#dff3ff"} />
       ))}
-      <rect x="104" y="92" width="34" height="60" rx="5" fill="#2B1714" />
-      <circle cx="131" cy="124" r="2.5" fill="#FFC24B" />
-      <rect x="150" y="92" width="36" height="30" rx="5" fill="#E0F2FE" stroke="#0EA5E9" strokeOpacity="0.4" />
-      <path d="M158 112 l8 -10 M166 114 l8 -10" stroke="#0EA5E9" strokeWidth="2.5" strokeLinecap="round" opacity="0.6" />
+      <rect x="104" y="92" width="34" height="60" rx="5" fill="#14222b" />
+      <circle cx="131" cy="124" r="2.5" fill="#ffc24b" />
+      <rect x="150" y="92" width="36" height="30" rx="5" fill="#e0f2fe" stroke="#0ea5e9" strokeOpacity="0.4" />
+      <path d="M158 112 l8 -10 M166 114 l8 -10" stroke="#0ea5e9" strokeWidth="2.5" strokeLinecap="round" opacity="0.6" />
       <circle cx="196" cy="40" r="16" fill="#059669" />
       <path d="M189 40 l5 5 l9 -10" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
     </svg>

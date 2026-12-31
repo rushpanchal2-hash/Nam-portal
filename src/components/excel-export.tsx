@@ -43,7 +43,7 @@ export function ExcelExport({ period, cluster, branch }: { period: Period; clust
         id={menuId}
         role="menu"
         popover="auto"
-        className="m-0 w-80 rounded-xl border border-stone-200 bg-white p-1.5 text-sm shadow-[0_18px_40px_-18px_rgb(43_23_20/0.45)]"
+        className="m-0 w-80 rounded-xl border border-stone-200 bg-white p-1.5 text-sm shadow-[0_18px_40px_-18px_rgb(20_34_43/0.45)]"
       >
         <p className="px-3 pb-1 pt-1.5 text-xs font-semibold text-stone-500">Petty Cash workbook for {periodLabel(period)}</p>
         <a role="menuitem" href={href("open")} download onClick={() => menu.current?.hidePopover()} className={item}>

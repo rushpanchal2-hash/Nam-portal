@@ -18,14 +18,14 @@ const BOTTOM = 62;
 
 const hex = (h: string) => rgb(parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255);
 const C = {
-  brand: hex("#bf3a2b"),
-  brandDark: hex("#80281f"),
-  brandSoft: hex("#fbeae6"),
-  brandLine: hex("#f5d2ca"),
-  ink: hex("#2d2422"),
+  brand: hex("#2b86bf"),
+  brandDark: hex("#1f5b80"),
+  brandSoft: hex("#e6f3fb"),
+  brandLine: hex("#cae5f5"),
+  ink: hex("#22292d"),
   muted: hex("#78716c"),
   faint: hex("#a8a29e"),
-  line: hex("#e7e5e4"),
+  line: hex("#e4e6e7"),
   paper: hex("#faf7f5"),
   white: rgb(1, 1, 1),
   green: hex("#047857"),
@@ -67,7 +67,6 @@ type Ctx = {
   regular: PDFFont;
   bold: PDFFont;
   display: PDFFont;
-  logo: PDFImage | null;
   s: SubmissionDetail;
   reportPages: PDFPage[];
 };
@@ -121,12 +120,7 @@ function newPage(ctx: Ctx, first = false) {
   const p = ctx.page;
   p.drawRectangle({ x: 0, y: H - 5, width: W, height: 5, color: C.brand });
   if (first) {
-    if (ctx.logo) {
-      const h = 30;
-      const w = (ctx.logo.width / ctx.logo.height) * h;
-      p.drawImage(ctx.logo, { x: M, y: H - 34 - h, width: w, height: h });
-    } else text(ctx, "Arman Financial Services Ltd.", M, H - 52, 14, { bold: true });
-    text(ctx, "Arman Financial Services Ltd.", W - M, H - 42, 9, { bold: true, align: "right" });
+    text(ctx, "CRM PORTAL", M, H - 52, 14, { bold: true });
     text(ctx, "Branch Expense Portal", W - M, H - 54, 8, { color: C.muted, align: "right" });
     text(ctx, "Finance and Accounts", W - M, H - 65, 8, { color: C.muted, align: "right" });
     p.drawLine({ start: { x: M, y: H - 80 }, end: { x: W - M, y: H - 80 }, thickness: 0.6, color: C.line });
@@ -436,18 +430,12 @@ async function appendBills(doc: PDFDocument, bills: Bill[], code: string, fonts:
   }
 }
 
-let logoBytes: Promise<Uint8Array | null> | null = null;
 /** The app's own typefaces (Instrument Sans for text, Archivo for headings), static cuts with ₹. */
 const FONT_DIR = path.join(process.cwd(), "src", "server", "fonts");
 let fontBytes: Promise<Buffer[]> | null = null;
 function loadFonts() {
   fontBytes ??= Promise.all(["InstrumentSans-Regular.ttf", "InstrumentSans-SemiBold.ttf", "Archivo-ExtraBold.ttf"].map((f) => readFile(path.join(FONT_DIR, f))));
   return fontBytes;
-}
-
-function loadLogo() {
-  logoBytes ??= readFile(path.join(process.cwd(), "public", "brand", "arman-logo.png")).catch(() => null);
-  return logoBytes;
 }
 
 /**
@@ -457,17 +445,16 @@ function loadLogo() {
 export async function buildClaimPdf(s: SubmissionDetail, opts: { generatedBy: string; bills?: Bill[] }) {
   const doc = await PDFDocument.create();
   doc.setTitle(`${s.code} ${MODULE_LABEL[s.module]} expense report`);
-  doc.setAuthor("Arman Financial Services Ltd.");
+  doc.setAuthor("CRM PORTAL");
   doc.setSubject(`${s.branchName}, ${formatMonthKey(s.monthKey)}`);
   doc.setCreator("AFSL Branch Expense Portal");
 
   doc.registerFontkit(fontkit);
-  const [[regularRaw, boldRaw, displayRaw], logoRaw] = await Promise.all([loadFonts(), loadLogo()]);
+  const [regularRaw, boldRaw, displayRaw] = await loadFonts();
   const [regular, bold, display] = await Promise.all([regularRaw!, boldRaw!, displayRaw!].map((b) => doc.embedFont(b, { subset: true })));
   const displaySet = new Set(display.getCharacterSet());
   drawable = new Set(regular.getCharacterSet().filter((c) => displaySet.has(c)));
-  const logo = logoRaw ? await doc.embedPng(logoRaw).catch(() => null) : null;
-  const ctx = { doc, regular, bold, display, logo, s, reportPages: [], y: 0 } as unknown as Ctx;
+  const ctx = { doc, regular, bold, display, s, reportPages: [], y: 0 } as unknown as Ctx;
   newPage(ctx, true);
 
   titleBlock(ctx);

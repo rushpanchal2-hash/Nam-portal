@@ -42,11 +42,11 @@ export function Modal({
       onClose={onClose}
       onCancel={dismissible ? undefined : (e) => e.preventDefault()}
       onClick={(e) => dismissible && e.target === e.currentTarget && e.currentTarget.close()}
-      className={cn("modal m-auto max-h-[calc(100dvh-2rem)] overflow-hidden whitespace-normal rounded-3xl bg-white p-0 text-left shadow-[0_40px_80px_-24px_rgb(43_23_20/0.55)]", size === "lg" ? "w-[min(40rem,calc(100vw-2rem))]" : "w-[min(30rem,calc(100vw-2rem))]")}
+      className={cn("modal m-auto max-h-[calc(100dvh-2rem)] overflow-hidden whitespace-normal rounded-3xl bg-white p-0 text-left shadow-[0_40px_80px_-24px_rgb(20_34_43/0.55)]", size === "lg" ? "w-[min(40rem,calc(100vw-2rem))]" : "w-[min(30rem,calc(100vw-2rem))]")}
     >
       <div aria-hidden className={cn("h-1.5 bg-gradient-to-r", strip)} />
       <div className="relative flex items-start gap-4 px-6 pb-2 pt-5">
-        {icon ? <span className={cn("grid size-11 shrink-0 place-items-center rounded-2xl shadow-[0_8px_18px_-8px_rgb(191_58_43/0.7)]", iconTone)}>{icon}</span> : null}
+        {icon ? <span className={cn("grid size-11 shrink-0 place-items-center rounded-2xl shadow-[0_8px_18px_-8px_rgb(43_134_191/0.7)]", iconTone)}>{icon}</span> : null}
         <div className="min-w-0 flex-1 pr-8">
           <h2 id={titleId} className="font-display text-lg font-bold text-ink">
             {title}

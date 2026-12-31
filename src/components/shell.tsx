@@ -8,7 +8,7 @@ import { usePathname } from "next/navigation";
 import type { Route } from "next";
 import { Bell, CalendarDays, ChevronDown, ChevronRight, KeyRound, LogOut, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { logoutAction } from "@/server/auth-actions";
-import { Logo, Mark } from "./brand";
+import { Logo } from "./brand";
 import { crumbsFor, NAV } from "./nav";
 import { NAV_ICONS } from "./sidebar-nav";
 import { cn } from "./ui";
@@ -55,14 +55,14 @@ export function SidebarToggle() {
 
 export function Brandmark() {
   return (
-    <Link href="/dashboard" className="group/brand block w-full min-w-0" aria-label="Arman Financial home">
-      {/* Open: the official full logo on a white plate, true to its colours. */}
+    <Link href="/dashboard" className="group/brand block w-full min-w-0" aria-label="CRM PORTAL home">
+      {/* Open: the name on a white plate. */}
       <span className="block rounded-xl bg-white px-3 py-2.5 shadow-[0_10px_24px_-12px_rgb(0_0_0/0.7)] ring-1 ring-white/20 transition-transform duration-200 group-hover/brand:-translate-y-px collapsed:hidden">
         <Logo priority className="max-w-none" />
       </span>
       {/* Collapsed rail: the emblem only. */}
       <span className="mx-auto hidden size-11 place-items-center rounded-full bg-white shadow-[0_6px_16px_-6px_rgb(0_0_0/0.6)] collapsed:grid">
-        <Mark className="size-9" />
+        <span className="text-sm font-extrabold text-brand-800">CP</span>
       </span>
     </Link>
   );
@@ -132,7 +132,7 @@ export function Topbar({
       <div className="flex h-16 items-center gap-3 px-4 sm:px-6 lg:px-8">
 
         <div key={pathname} className="flex min-w-0 flex-1 items-center gap-3 animate-fade">
-          <span className="relative grid size-10 shrink-0 place-items-center overflow-hidden rounded-xl bg-gradient-to-br from-brand-500 to-brand-800 text-white shadow-[0_8px_18px_-8px_rgb(191_58_43/0.8)]">
+          <span className="relative grid size-10 shrink-0 place-items-center overflow-hidden rounded-xl bg-gradient-to-br from-brand-500 to-brand-800 text-white shadow-[0_8px_18px_-8px_rgb(43_134_191/0.8)]">
             <span aria-hidden className="absolute inset-0 opacity-30 [background:repeating-linear-gradient(0deg,#fff_0_1px,transparent_1px_6px)]" />
             <PageIcon className="relative size-[1.15rem]" aria-hidden />
           </span>
@@ -159,14 +159,14 @@ export function Topbar({
           type="button"
           popoverTarget="alerts-pop"
           aria-label={totalAlerts ? `${totalAlerts} items waiting for you` : "No items waiting"}
-          className="relative grid size-10 cursor-pointer place-items-center rounded-xl bg-white text-stone-700 shadow-[0_1px_2px_rgb(43_23_20/0.06),0_6px_14px_-8px_rgb(43_23_20/0.28)] ring-1 ring-stone-300/80 transition-[background-color,color,box-shadow,transform] hover:bg-brand-50 hover:text-brand-700 hover:ring-brand-300 active:scale-95"
+          className="relative grid size-10 cursor-pointer place-items-center rounded-xl bg-white text-stone-700 shadow-[0_1px_2px_rgb(20_34_43/0.06),0_6px_14px_-8px_rgb(20_34_43/0.28)] ring-1 ring-stone-300/80 transition-[background-color,color,box-shadow,transform] hover:bg-brand-50 hover:text-brand-700 hover:ring-brand-300 active:scale-95"
         >
           <Bell className="size-[1.15rem]" aria-hidden />
           {totalAlerts ? (
             <span className="absolute -right-1 -top-1 grid min-w-5 place-items-center rounded-full bg-brand-600 px-1 text-[10px] font-bold text-white ring-2 ring-white tabular">{totalAlerts}</span>
           ) : null}
         </button>
-        <div id="alerts-pop" popover="auto" className="top-pop w-80 rounded-2xl bg-white p-2 text-sm shadow-[0_24px_48px_-16px_rgb(43_23_20/0.35)] ring-1 ring-stone-900/10">
+        <div id="alerts-pop" popover="auto" className="top-pop w-80 rounded-2xl bg-white p-2 text-sm shadow-[0_24px_48px_-16px_rgb(20_34_43/0.35)] ring-1 ring-stone-900/10">
           <p className="px-3 pb-2 pt-2 font-display text-sm font-bold text-ink">Waiting for you</p>
           {alerts.length ? (
             <ul>
@@ -195,7 +195,7 @@ export function Topbar({
               id="account-btn"
               popoverTarget="account-pop"
               popoverTargetAction="show"
-              className="group/acct flex cursor-pointer items-center gap-2.5 rounded-xl bg-white py-1 pl-1 pr-2.5 shadow-[0_1px_2px_rgb(43_23_20/0.06),0_6px_14px_-8px_rgb(43_23_20/0.28)] ring-1 ring-stone-300/80 transition-[background-color,box-shadow,transform] hover:bg-brand-50 hover:ring-brand-300 active:scale-[0.98]"
+              className="group/acct flex cursor-pointer items-center gap-2.5 rounded-xl bg-white py-1 pl-1 pr-2.5 shadow-[0_1px_2px_rgb(20_34_43/0.06),0_6px_14px_-8px_rgb(20_34_43/0.28)] ring-1 ring-stone-300/80 transition-[background-color,box-shadow,transform] hover:bg-brand-50 hover:ring-brand-300 active:scale-[0.98]"
               aria-label="Account menu"
             >
               <Avatar name={user.username} />
@@ -205,7 +205,7 @@ export function Topbar({
               </span>
               <ChevronDown className="size-4 text-stone-400 transition-colors group-hover/acct:text-brand-600" aria-hidden />
             </button>
-            <div id="account-pop" popover="auto" className="top-pop w-64 rounded-2xl bg-white p-2 text-sm shadow-[0_24px_48px_-16px_rgb(43_23_20/0.35)] ring-1 ring-stone-900/10">
+            <div id="account-pop" popover="auto" className="top-pop w-64 rounded-2xl bg-white p-2 text-sm shadow-[0_24px_48px_-16px_rgb(20_34_43/0.35)] ring-1 ring-stone-900/10">
               <div className="flex items-center gap-3 rounded-xl bg-paper px-3 py-3">
                 <Avatar name={user.username} />
                 <div className="min-w-0 leading-tight">
@@ -243,7 +243,7 @@ export function Avatar({ name, className }: { name: string; className?: string }
     <span
       aria-hidden
       className={cn(
-        "grid size-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand-500 to-brand-800 text-xs font-bold uppercase text-white shadow-[0_4px_10px_-4px_rgb(191_58_43/0.7)] ring-2 ring-white",
+        "grid size-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand-500 to-brand-800 text-xs font-bold uppercase text-white shadow-[0_4px_10px_-4px_rgb(43_134_191/0.7)] ring-2 ring-white",
         className,
       )}
     >

@@ -168,7 +168,7 @@ async function Content({ searchParams }: PageProps<"/admin/users">) {
               )}
             >
               <div className="flex items-center gap-3">
-                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand-500 to-brand-800 text-xs font-bold text-white shadow-[0_4px_10px_-4px_rgb(191_58_43/0.7)]">
+                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand-500 to-brand-800 text-xs font-bold text-white shadow-[0_4px_10px_-4px_rgb(43_134_191/0.7)]">
                   {u.username.slice(0, 2).toUpperCase()}
                 </span>
                 <div className="min-w-0 flex-1">
@@ -246,7 +246,7 @@ async function Content({ searchParams }: PageProps<"/admin/users">) {
               >
                 <Td>
                   <div className="flex items-center gap-3">
-                    <span className="grid size-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand-500 to-brand-800 text-xs font-bold text-white shadow-[0_4px_10px_-4px_rgb(191_58_43/0.7)]">
+                    <span className="grid size-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand-500 to-brand-800 text-xs font-bold text-white shadow-[0_4px_10px_-4px_rgb(43_134_191/0.7)]">
                       {u.username.slice(0, 2).toUpperCase()}
                     </span>
                     <div className="min-w-0">
