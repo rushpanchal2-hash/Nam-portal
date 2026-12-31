@@ -1,4 +1,4 @@
-"use server";
+﻿"use server";
 
 import { refresh } from "next/cache";
 import { and, eq, gt, inArray, isNull, sql } from "drizzle-orm";
@@ -11,7 +11,7 @@ import { audit } from "@/lib/audit";
 import { AuthError, requireActionUser, ROLES } from "@/lib/dal";
 import { formatMonthKey } from "@/lib/format";
 import { isFieldRole } from "@/lib/review";
-import { mappedBranchIds } from "./submissions";
+import { mappedBranchIds } from "./branch-scope";
 
 function fail(e: unknown): ActionState {
   if (e instanceof AuthError) return { ok: false, message: e.message };
@@ -98,3 +98,4 @@ export async function dismissRemindersAction(): Promise<ActionState> {
     return fail(e);
   }
 }
+

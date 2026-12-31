@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Nirmala UI", sans-serif;
-  --font-display: "Nirmala UI", sans-serif;
-  --font-mono: "Nirmala UI", sans-serif;
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-face), var(--font-body), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
   /* Light blue theme. 600 and darker keep white text readable. */
   --color-brand-50: #f0f9ff;
@@ -400,24 +400,4 @@ dialog.lightbox[open] {
   width: 3rem;
   height: 3rem;
   background: rgb(8 15 20 / 0.55);
-}
-
-/* Project-wide font override: Nirmala UI */
-:root {
-  --font-sans: "Nirmala UI", sans-serif;
-  --font-display: "Nirmala UI", sans-serif;
-  --font-mono: "Nirmala UI", sans-serif;
-}
-
-html,
-body,
-button,
-input,
-select,
-textarea,
-pre,
-code,
-kbd,
-samp {
-  font-family: "Nirmala UI", sans-serif !important;
 }

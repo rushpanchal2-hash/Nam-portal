@@ -1,4 +1,4 @@
-import "server-only";
+﻿import "server-only";
 import { cache } from "react";
 import { and, eq, inArray } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
@@ -7,7 +7,7 @@ import { branchMappings, submissions, users, type Module, type SubmissionStatus 
 import { userModules } from "@/lib/access";
 import { isFieldRole, isRejected } from "@/lib/review";
 import type { SessionUser } from "@/lib/session";
-import { mappedBranchIds } from "./submissions";
+import { mappedBranchIds } from "./branch-scope";
 import type { Period } from "@/lib/period";
 import { periodWhere } from "@/lib/period-sql";
 import { monthKeyOf } from "@/lib/format";
@@ -156,3 +156,4 @@ export const getMissingThisMonth = cache(async (user: SessionUser): Promise<Miss
   const daysLeft = new Date(Date.UTC(y!, m!, 0)).getUTCDate() - today + 1;
   return { monthKey, daysLeft, total: board.rows.length, modules: board.modules, byModule, rows };
 });
+

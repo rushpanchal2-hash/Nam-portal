@@ -1,4 +1,4 @@
-import "server-only";
+﻿import "server-only";
 import { and, asc, desc, eq, inArray } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import { db } from "@/db";
@@ -8,7 +8,7 @@ import { monthKeyOf, recentMonthKeys } from "@/lib/format";
 import { isFieldRole, PENDING_STATUSES, REJECTED_STATUSES as REJECTED } from "@/lib/review";
 import type { SessionUser } from "@/lib/session";
 import { branchPrefix } from "./claim-code";
-import { mappedBranchIds } from "./submissions";
+import { mappedBranchIds } from "./branch-scope";
 
 /** How many months the profile looks back. */
 export const PROFILE_MONTHS = 12;
@@ -138,3 +138,4 @@ export async function getBranchProfile(user: SessionUser, branchId: string) {
 }
 
 export type BranchProfile = NonNullable<Awaited<ReturnType<typeof getBranchProfile>>>;
+

@@ -1,4 +1,4 @@
-"use server";
+﻿"use server";
 
 import { and, asc, eq, ilike, inArray, ne, or, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
@@ -8,7 +8,7 @@ import { branchMappings, pettyCashItems, submissions, users, type Module, type R
 import { userModules } from "@/lib/access";
 import { getCurrentUser } from "@/lib/dal";
 import { isFieldRole } from "@/lib/review";
-import { getHistory, mappedBranchIds } from "./submissions";
+import { getHistory, mappedBranchIds } from "./branch-scope";
 
 export type PaletteClaim = {
   id: string;
@@ -91,7 +91,7 @@ export async function paletteSearch(raw: string): Promise<PaletteResults> {
           .orderBy(sql`case when ${users.usernameLower} like ${q.data.toLowerCase() + "%"} then 0 else 1 end`, asc(users.usernameLower))
           .limit(6)
       : Promise.resolve([]),
-    q.data.length >= 3 && !/^[\d₹,.\s]+$/.test(q.data)
+    q.data.length >= 3 && !/^[\dâ‚¹,.\s]+$/.test(q.data)
       ? db
           .select({
             head: pettyCashItems.headOfAccount,
@@ -125,3 +125,4 @@ export async function paletteSearch(raw: string): Promise<PaletteResults> {
     heads: heads.map((h) => ({ head: h.head, claims: h.claims, total: Number(h.total) })),
   };
 }
+

@@ -10,7 +10,7 @@ export function Logo({ className, priority = false }: { className?: string; prio
         loading={priority ? "eager" : "lazy"}
         className="h-8 w-8 shrink-0 rounded-full object-cover ring-1 ring-black/10"
       />
-      <span className="font-display text-lg font-extrabold tracking-wide text-brand-800">
+      <span className={cn("font-display text-lg font-extrabold tracking-wide text-brand-800", className)}>
         Collection One
       </span>
     </span>

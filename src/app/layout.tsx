@@ -13,13 +13,13 @@ const body = Instrument_Sans({ variable: "--font-body", subsets: ["latin"] });
 const mono = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"] });
 
 const SITE_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000";
-const TITLE = "Collection One";
+const TITLE = "Collection One · Branch Expense Portal";
 const DESCRIPTION =
   "Secure Petty Cash and Rent claims for Collection One branches. Submit monthly expenses with bills, route approvals from Area Manager to Head Office, and track every claim to payment.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "Collection One", template: "%s · Collection One" },
+  title: { default: TITLE, template: "%s · Collection One" },
   description: DESCRIPTION,
   applicationName: "Collection One Branch Expense Portal",
   keywords: ["Collection One", "Collection One Services", "branch expense portal", "petty cash", "rent claims", "expense approvals"],
